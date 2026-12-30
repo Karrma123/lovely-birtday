@@ -1543,7 +1543,7 @@
     const textBlocks = [...slide.querySelectorAll(
       ".eyebrow, h2, .sub, .env-hint, #cakeHint, .birthday-sky-caption, .closing-note p"
     )];
-    let typingTime = 60;
+    let typingTime = 120;
     textBlocks.forEach((block) => {
       // Titles draw across the page like a quick pen stroke.
       if (block.matches("h2") && !block.querySelector("img")) {
@@ -1552,13 +1552,13 @@
           { clipPath: "inset(0 58% 0 0)", opacity: 1, offset: .38 },
           { clipPath: "inset(0 22% 0 0)", opacity: 1, offset: .72 },
           { clipPath: "inset(0 0 0 0)", opacity: 1 }
-        ], { duration: 480, delay: typingTime, easing: "ease-out", fill: "backwards" }));
-        typingTime += 300;
+        ], { duration: 700, delay: typingTime, easing: "ease-out", fill: "backwards" }));
+        typingTime += 550;
         return;
       }
       const words = prepareTypeWords(block);
       if (!words.length) return;
-      const interval = words.length > 12 ? 20 : 35;
+      const interval = words.length > 12 ? 110 : 150;
       words.forEach((word, i) => {
         word.style.display = "inline-block";
         entranceAnimations.push(word.animate([
@@ -1566,11 +1566,11 @@
           { opacity: 1, transform: "translateY(-2px) scale(1.02)", offset: .65 },
           { opacity: 1, transform: "translateY(0) scale(1)" }
         ], {
-          duration: 260, delay: typingTime + i * interval,
+          duration: 320, delay: typingTime + i * interval,
           fill: "backwards", easing: "cubic-bezier(.22,.8,.3,1)"
         }));
       });
-      typingTime += words.length * interval + 40;
+      typingTime += words.length * interval + 90;
     });
 
     const lettering = slide.querySelector(".birthday-sky-title img");
