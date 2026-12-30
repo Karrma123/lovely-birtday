@@ -1543,18 +1543,18 @@
     const textBlocks = [...slide.querySelectorAll(
       ".eyebrow, h2, .sub, .env-hint, #cakeHint, .birthday-sky-caption, .closing-note p"
     )];
-    let typingTime = 180;
+    let typingTime = 120;
     textBlocks.forEach((block) => {
       const words = prepareTypeWords(block);
       if (!words.length) return;
-      const interval = words.length > 12 ? 75 : 105;
+      const interval = words.length > 12 ? 50 : 75;
       words.forEach((word, i) => {
         entranceAnimations.push(word.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: 75, delay: typingTime + i * interval,
+          duration: 50, delay: typingTime + i * interval,
           fill: "backwards", easing: "ease-out"
         }));
       });
-      typingTime += words.length * interval + 110;
+      typingTime += words.length * interval + 80;
     });
 
     const lettering = slide.querySelector(".birthday-sky-title img");
