@@ -1537,29 +1537,28 @@
     const textBlocks = [...slide.querySelectorAll(
       ".eyebrow, h2, .sub, .env-hint, #cakeHint, .birthday-sky-caption, .closing-note p"
     )];
+    // Type in reading order, with a short pause between text blocks.
+    let typingTime = 280;
     textBlocks.forEach((block) => {
       const letters = prepareTypeLetters(block);
       if (!letters.length) return;
-      let pieceIndex = 0;
-      elements.forEach((piece, i) => {
-        if (piece === block || piece.contains(block)) pieceIndex = i;
-      });
-      const interval = Math.min(26, 900 / Math.max(letters.length, 1));
+      const interval = letters.length > 55 ? 55 : 85;
       letters.forEach((letter, i) => {
         entranceAnimations.push(letter.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: 1, delay: 180 + pieceIndex * 95 + i * interval,
+          duration: 1, delay: typingTime + i * interval,
           fill: "backwards", easing: "linear"
         }));
       });
+      typingTime += letters.length * interval + 180;
     });
 
-    // The hand-lettered image on the calendar page is uncovered like ink.
+    // Reveal the hand-lettered calendar title in distinct strokes.
     const lettering = slide.querySelector(".birthday-sky-title img");
     if (lettering) {
       entranceAnimations.push(lettering.animate([
         { clipPath: "inset(0 100% 0 0)" },
         { clipPath: "inset(0 0 0 0)" }
-      ], { duration: 850, delay: 170, easing: "ease-out", fill: "backwards" }));
+      ], { duration: 1700, delay: 950, easing: "steps(16, end)", fill: "backwards" }));
     }
 
     // The calendar dates appear in short rows after the paper arrives.
