@@ -915,6 +915,27 @@
     .navigation-guide{transition:none;}
   }
 
+
+  .zone{
+    width:clamp(28px, 9vw, 60px);
+    padding:0; background:transparent; opacity:1;
+  }
+  .zone.left,.zone.right{padding:0;}
+  .zone:focus-visible{outline:2px solid var(--coral-deep); outline-offset:-3px;}
+  .zone:disabled{pointer-events:none; cursor:default;}
+  .closing-note{
+    position:relative; z-index:2; width:min(100%, 370px);
+    padding:26px 23px; border-radius:20px;
+    background:var(--paper); border:1px solid #ecd5ac;
+    box-shadow:0 10px 24px rgba(107,83,70,.13);
+  }
+  .closing-icon{display:block; font-size:42px; margin-bottom:12px;}
+  .closing-note p:not(.eyebrow){
+    color:var(--ink-2); font-size:clamp(14px,4vw,16px); line-height:1.65;
+    margin:14px 0 0;
+  }
+  .new-year-note{background:linear-gradient(155deg,#fffaf0,#ffe2e7);}
+
 </style>
 </head>
 <body>
@@ -1090,38 +1111,46 @@
       <span class="calendar-sticker heart-c" aria-hidden="true"><svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 42C18 36 3 26 3 14C3 3 17 1 24 11C31 1 45 3 45 14C45 26 30 37 24 42Z" fill="#f49bb3" stroke="#fff4dc" stroke-width="5" stroke-linejoin="round"/><path d="M10 13Q13 7 18 10" fill="none" stroke="#ffe1e8" stroke-width="2.5" stroke-linecap="round"/></svg></span>
       <span class="calendar-sticker spark" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3L29 18L44 24L29 29L24 45L18 29L3 24L18 18Z" fill="#ffd387" stroke="#fff4dc" stroke-width="5" stroke-linejoin="round"/></svg></span>
       <div class="reference-calendar-art">
-        <img src="january-2027-magnified.png" alt="Scrapbook January 1, 2027, with a vintage calendar and a clock covered in MISS U." />
-        <button class="reference-calendar-next" type="button" aria-label="Next slide"
-          onclick="document.getElementById('zoneNext').click()"></button>
+        <img src="january-2027-scrapbook.png" alt="Scrapbook January 1, 2027, with a vintage calendar and a clock covered in MISS U." />
+
       </div>
     </section>
 
-    <!-- 6 · FINAL -->
-    <section class="slide right" data-step="6">
+    <!-- 6 · A NOTE -->
+    <section class="slide right closing-slide" data-step="6">
       <div class="lp-deco" aria-hidden="true">
         <span class="lp-blob b1"></span><span class="lp-blob b2"></span>
-        <span class="lp-balloon pb1"></span>
-        <span class="lp-balloon pb2"></span>
-        <span class="lp-heart h2">♥</span>
-        <span class="lp-spark s1">✦</span>
+        <span class="lp-heart h1">♥</span><span class="lp-spark s1">✦</span>
+      </div>
+      <div class="closing-note">
+        <span class="closing-icon" aria-hidden="true">💌</span>
+        <p class="eyebrow">A little note</p>
+        <h2 class="display title-md">I'm sorry</h2>
+        <p>I'm sorry I made you upset. I didn't mean to hurt your feelings, and I wish I'd handled things better.</p>
+        <p>I hope we can start the new year with lighter hearts. Take all the time you need. 🤍</p>
+      </div>
+    </section>
+
+    <!-- 7 · NEW YEAR -->
+    <section class="slide right closing-slide" data-step="7">
+      <div class="lp-deco" aria-hidden="true">
+        <span class="lp-blob b1"></span><span class="lp-blob b2"></span>
+        <span class="lp-balloon pb1"></span><span class="lp-balloon pb2"></span>
+        <span class="lp-heart h2">♥</span><span class="lp-spark s1">✦</span>
         <span class="lp-spark s3">✦</span>
       </div>
-      <p class="eyebrow" style="position:relative;z-index:1;">Keep this somewhere safe</p>
-      <div class="award">
-        <span class="medal">🏆</span>
-        <div class="k">Official Certificate</div>
-        <div class="t">World's Best Krisna</div>
-        <p class="r">Awarded with so much pride to someone who makes ordinary days feel brighter just by being in them.</p>
-        <span class="stamp">29 · 12<br>2026</span>
+      <div class="closing-note new-year-note">
+        <span class="closing-icon" aria-hidden="true">✨</span>
+        <p class="eyebrow">Hello, 2027</p>
+        <h2 class="display title-md">Happy New Year!</h2>
+        <p>May this year bring you calm days, good health, and so many reasons to smile.</p>
+        <p>Wishing you a beautiful 2027, Krisna. 💛</p>
       </div>
-      <h2 class="display final-name" style="margin-top:16px;">Happy Birthday,<br>Krisna! 🥳</h2>
-      <p class="sub">May every good wish come true. You deserve all the good things, Krisna. 🤍</p>
-      <button class="replay" id="replay" type="button">Replay from the start ↺</button>
     </section>
 
     <!-- A quiet first-visit navigation hint -->
     <div class="navigation-guide" id="navigationGuide" aria-hidden="true">
-      <span class="guide-touch">Geser atau ketuk › untuk lanjut</span>
+      <span class="guide-touch">Ketuk tepi kiri / kanan untuk navigasi</span>
       <span class="guide-keys">Gunakan ← → untuk navigasi</span>
     </div>
 
@@ -1131,15 +1160,9 @@
       <div class="counter" id="counter">1 / 5</div>
     </div>
 
-    <!-- Tap zones (back / next) -->
-    <button class="zone left" id="zonePrev" type="button" aria-label="Back">
-      <span class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
-      <span class="lbl">Back</span>
-    </button>
-    <button class="zone right" id="zoneNext" type="button" aria-label="Next">
-      <span class="arrow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
-      <span class="lbl">Next</span>
-    </button>
+    <!-- Invisible edge navigation, also available to keyboard users -->
+    <button class="zone left" id="zonePrev" type="button" aria-label="Back"></button>
+    <button class="zone right" id="zoneNext" type="button" aria-label="Next"></button>
 
   </div>
 
@@ -1207,14 +1230,15 @@
     });
     dots.forEach((d, i) => d.classList.toggle("on", i === current));
     counter.textContent = `${current + 1} / ${total}`;
+    zonePrev.disabled = current === 0;
+    zoneNext.disabled = current === total - 1;
     zonePrev.classList.toggle("hidden", current === 0);
-    zoneNext.querySelector(".lbl").textContent = current === total - 1 ? "Replay" : "Next";
+    zoneNext.classList.toggle("hidden", current === total - 1);
   }
 
   function goTo(n) {
     dismissGuide();
-    if (n < 0) return;
-    if (n >= total) n = 0; // loop when pressing "Ulangi"
+    if (n < 0 || n >= total) return;
     current = n;
     closePreview();
     render();
@@ -1228,7 +1252,7 @@
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { closePreview(); return; }
     if (letterModal.classList.contains("open")) return;
-    if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
+    if (e.key === "ArrowRight") { e.preventDefault(); next(); }
     if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
   });
 
@@ -1563,29 +1587,6 @@
       collageImages[idx] = img;
       drawCollage(collageImages);
     });
-  });
-
-  // ---------- replay ----------
-  document.getElementById("replay").addEventListener("click", () => {
-    closePreview();
-    envOpen = false;
-    envSlide.classList.remove("env-opened");
-    envScene.classList.remove("open", "dragging");
-    envScene.style.setProperty("--drag", "0px");
-    envHint.textContent = "Tap the envelope to open";
-
-    blown = false;
-    cakeScene.classList.remove("done");
-    cakeScene.querySelectorAll("[data-flame]").forEach((f) => f.classList.remove("out"));
-    cakeTitle.textContent = "Make a wish, Krisna!";
-    cakeHint.textContent = "Blow the candles — or just tap the cake 🕯️";
-
-    reasons.forEach((r) => r.classList.remove("popped"));
-    reasonsDone.classList.remove("show");
-    popped = 0;
-
-
-    goTo(0);
   });
 
   // ---------- January 2026 calendar (scrapbook slide) ----------
