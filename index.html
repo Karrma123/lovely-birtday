@@ -1487,18 +1487,80 @@
 
     const elements = pieces.flatMap((selector) => [...slide.querySelectorAll(selector)]);
     const canTranslate = window.CSS && CSS.supports("translate", "0 1px");
+    const canRotate = window.CSS && CSS.supports("rotate", "1deg");
     elements.forEach((element, i) => {
-      const from = { opacity: 0 };
-      const to = { opacity: 1 };
+      const frames = [
+        { opacity: 0, offset: 0 },
+        { opacity: 1, offset: .55 },
+        { opacity: 1, offset: .78 },
+        { opacity: 1, offset: 1 }
+      ];
       if (canTranslate) {
-        from.translate = "0 14px";
-        to.translate = "0 0";
+        ["-3px 14px", "2px -2px", "-1px 1px", "0 0"].forEach((v, n) => frames[n].translate = v);
       }
-      entranceAnimations.push(element.animate([from, to], {
-        duration: 620, delay: 60 + i * 95,
+      if (canRotate) {
+        ["-1.6deg", "1deg", "-.45deg", "0deg"].forEach((v, n) => frames[n].rotate = v);
+      }
+      entranceAnimations.push(element.animate(frames, {
+        duration: 680, delay: 60 + i * 95,
         easing: "cubic-bezier(.22,.8,.25,1)", fill: "backwards"
       }));
     });
+
+    // Keep the layout stable while revealing text one character at a time.
+    function prepareTypeLetters(element) {
+      if (element.querySelector(".type-letter")) return [...element.querySelectorAll(".type-letter")];
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) {
+        if (walker.currentNode.textContent.trim()) nodes.push(walker.currentNode);
+      }
+      const letters = [];
+      const segmenter = typeof Intl.Segmenter === "function"
+        ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+      nodes.forEach((node) => {
+        const text = node.textContent;
+        const chars = segmenter ? [...segmenter.segment(text)].map((part) => part.segment) : Array.from(text);
+        const fragment = document.createDocumentFragment();
+        chars.forEach((char) => {
+          const span = document.createElement("span");
+          span.className = "type-letter";
+          span.textContent = char;
+          fragment.appendChild(span);
+          letters.push(span);
+        });
+        node.replaceWith(fragment);
+      });
+      return letters;
+    }
+
+    const textBlocks = [...slide.querySelectorAll(
+      ".eyebrow, h2, .sub, .env-hint, #cakeHint, .birthday-sky-caption, .closing-note p"
+    )];
+    textBlocks.forEach((block) => {
+      const letters = prepareTypeLetters(block);
+      if (!letters.length) return;
+      let pieceIndex = 0;
+      elements.forEach((piece, i) => {
+        if (piece === block || piece.contains(block)) pieceIndex = i;
+      });
+      const interval = Math.min(26, 900 / Math.max(letters.length, 1));
+      letters.forEach((letter, i) => {
+        entranceAnimations.push(letter.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 1, delay: 180 + pieceIndex * 95 + i * interval,
+          fill: "backwards", easing: "linear"
+        }));
+      });
+    });
+
+    // The hand-lettered image on the calendar page is uncovered like ink.
+    const lettering = slide.querySelector(".birthday-sky-title img");
+    if (lettering) {
+      entranceAnimations.push(lettering.animate([
+        { clipPath: "inset(0 100% 0 0)" },
+        { clipPath: "inset(0 0 0 0)" }
+      ], { duration: 850, delay: 170, easing: "ease-out", fill: "backwards" }));
+    }
 
     // The calendar dates appear in short rows after the paper arrives.
     if (slide.querySelector(".birthday-calendar")) {
