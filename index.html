@@ -1489,6 +1489,11 @@
     const canTranslate = window.CSS && CSS.supports("translate", "0 1px");
     const canRotate = window.CSS && CSS.supports("rotate", "1deg");
     elements.forEach((element, i) => {
+      // Text is typed in place. Do not move its ancestors during entrance.
+      const textBearing = element.matches(
+        ".eyebrow, h2, .sub, .env-hint, #cakeHint, .birthday-sky-caption, .closing-note, .birthday-calendar, .env-head, .reason, .closing-note p"
+      ) || !!element.querySelector("h2, p, .eyebrow, .env-hint");
+      if (textBearing) return;
       const frames = [
         { opacity: 0, offset: 0 },
         { opacity: 1, offset: .55 },
