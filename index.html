@@ -994,19 +994,42 @@
     font-weight:700; letter-spacing:-.05em; line-height:1.06;
     font-size:clamp(34px,10vw,56px); color:#9c456d; margin:0;
   }
-  .birthday-date-art{
-    width:min(100%,390px); aspect-ratio:400/260; flex:none; margin:4px 0;
-    display:flex; flex-direction:column; justify-content:center; align-items:center;
+  .birthday-calendar{
+    position:relative; z-index:1; width:min(100%,330px);
+    margin:20px 0 4px; color:#815a71;
   }
-  .birthday-date-art svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
-  .birthday-date-number{
-    font-family:Georgia,"Times New Roman",serif; font-weight:700;
-    font-size:clamp(72px,25vw,112px); line-height:.84; letter-spacing:-.09em;
-    color:#b6547b; padding-right:.08em; text-shadow:2px 3px 0 #ffe7bf;
+  .birthday-calendar-month{
+    margin:0 0 13px; font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(20px,5.8vw,27px); font-style:italic; font-weight:600;
+    color:#945475; letter-spacing:.01em;
   }
-  .birthday-date-month{
-    margin-top:10px; color:#86546c; font-size:clamp(12px,3.7vw,17px);
-    font-weight:750; letter-spacing:.24em;
+  .birthday-calendar-grid{
+    display:grid; grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:3px 2px; align-items:center; justify-items:center;
+  }
+  .birthday-calendar-grid .week-label{
+    font-size:10px; font-weight:750; letter-spacing:.08em; color:#9c6b80;
+    padding-bottom:5px;
+  }
+  .birthday-calendar-grid .date-cell{
+    position:relative; display:grid; place-items:center;
+    width:100%; height:clamp(27px,8vw,38px);
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(15px,4.5vw,20px); color:#755268;
+  }
+  .birthday-calendar-grid .date-one{
+    color:#a43f69; font-weight:700; font-size:clamp(19px,5.5vw,25px);
+  }
+  .birthday-calendar-grid .date-one::before{
+    content:""; position:absolute; inset:0 10%;
+    border:1.8px solid #c65f88; border-radius:48% 53% 50% 46%;
+    transform:rotate(-15deg); background:rgba(255,224,180,.42);
+    box-shadow:0 0 13px rgba(255,244,205,.8);
+  }
+  .birthday-calendar-grid .date-one span{position:relative;}
+  .birthday-calendar-grid .date-one::after{
+    content:"✦"; position:absolute; right:0; top:-5px;
+    color:#c05a81; font-size:11px; transform:rotate(13deg);
   }
   .birthday-sky-caption{
     margin:6px 0 0; color:#855c72; font-size:clamp(14px,4vw,17px);
@@ -1205,27 +1228,9 @@
       </svg>
       <p class="eyebrow">A new chapter</p>
       <h2 class="birthday-sky-title">It's your birthday</h2>
-      <div class="birthday-date-art" aria-label="January 1, 2027">
-        <svg viewBox="0 0 400 260" aria-hidden="true">
-          <g fill="none" stroke="#d38ca3" stroke-width="1.5" opacity=".8">
-            <ellipse cx="200" cy="129" rx="147" ry="83" transform="rotate(-12 200 129)" stroke-dasharray="3 6"/>
-            <path d="M53 159Q23 139 58 112M345 100q33 24 4 50" stroke-linecap="round"/>
-          </g>
-          <g fill="#fff1c5" stroke="#d48aa1" stroke-width="1.4" stroke-linejoin="round">
-            <path d="M75 73q3 10 12 13-9 3-12 13-3-10-12-13 9-3 12-13Z"/>
-            <path d="M325 160q3 9 11 12-8 3-11 12-3-9-11-12 8-3 11-12Z"/>
-            <path d="M283 44q2 7 8 9-6 2-8 9-2-7-8-9 6-2 8-9Z"/>
-          </g>
-          <g fill="#e891ad" stroke="#fff0d9" stroke-width="2">
-            <path d="M92 183c-7-9-16 0-8 7l8 7 8-7c8-7-1-16-8-7Z"/>
-            <path d="M311 68c-5-6-11 0-5 5l5 5 5-5c6-5 0-11-5-5Z"/>
-          </g>
-          <g fill="none" stroke="#dc9bad" stroke-linecap="round" stroke-width="1.5">
-            <path d="M128 49l-4-9m8 8 2-11m4 15 8-7M252 216q23 3 39-7"/>
-          </g>
-        </svg>
-        <span class="birthday-date-number">01</span>
-        <span class="birthday-date-month">JANUARY · 2027</span>
+      <div class="birthday-calendar" role="group" aria-label="January 2027 calendar, birthday on January 1">
+        <p class="birthday-calendar-month">January 2027</p>
+        <div class="birthday-calendar-grid"><span class="week-label">Su</span><span class="week-label">Mo</span><span class="week-label">Tu</span><span class="week-label">We</span><span class="week-label">Th</span><span class="week-label">Fr</span><span class="week-label">Sa</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span class="date-cell date-one"><span>1</span></span><span class="date-cell"><span>2</span></span><span class="date-cell"><span>3</span></span><span class="date-cell"><span>4</span></span><span class="date-cell"><span>5</span></span><span class="date-cell"><span>6</span></span><span class="date-cell"><span>7</span></span><span class="date-cell"><span>8</span></span><span class="date-cell"><span>9</span></span><span class="date-cell"><span>10</span></span><span class="date-cell"><span>11</span></span><span class="date-cell"><span>12</span></span><span class="date-cell"><span>13</span></span><span class="date-cell"><span>14</span></span><span class="date-cell"><span>15</span></span><span class="date-cell"><span>16</span></span><span class="date-cell"><span>17</span></span><span class="date-cell"><span>18</span></span><span class="date-cell"><span>19</span></span><span class="date-cell"><span>20</span></span><span class="date-cell"><span>21</span></span><span class="date-cell"><span>22</span></span><span class="date-cell"><span>23</span></span><span class="date-cell"><span>24</span></span><span class="date-cell"><span>25</span></span><span class="date-cell"><span>26</span></span><span class="date-cell"><span>27</span></span><span class="date-cell"><span>28</span></span><span class="date-cell"><span>29</span></span><span class="date-cell"><span>30</span></span><span class="date-cell"><span>31</span></span></div>
       </div>
       <p class="birthday-sky-caption">A whole new year of you. ✨</p>
     </section>
