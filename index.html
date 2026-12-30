@@ -429,16 +429,19 @@
   }
   .cake-scene svg{width:100%; height:100%; overflow:visible;}
   .flame{
-    transform-box:fill-box; transform-origin:center bottom;
-    animation:flameBob 1.35s ease-in-out infinite;
+    transform-box:fill-box; transform-origin:50% 100%;
+    animation:flameBreathe var(--flame-speed, .95s) ease-in-out infinite alternate;
     animation-delay:var(--flame-delay, 0s);
+    will-change:transform;
   }
-  @keyframes flameBob{
-    0%,100%{transform:translateY(0) scale(1) rotate(-1deg);}
-    35%{transform:translateY(-1.6px) scale(1.02,1.05) rotate(1deg);}
-    68%{transform:translateY(-.5px) scale(1,.98) rotate(-1deg);}
+  @keyframes flameBreathe{
+    0%{transform:scale(.88,.86) rotate(-2deg);}
+    48%{transform:scale(1.02,1.04) rotate(1deg);}
+    100%{transform:scale(1.08,1.18) rotate(2deg);}
   }
-  @media (prefers-reduced-motion:reduce){.flame{animation:none;}}
+  @media (prefers-reduced-motion:reduce){
+    .flame{animation:none; will-change:auto;}
+  }
   .flame.out{opacity:0; transform:scale(.2); transition:all .5s ease; animation:none;}
   .smoke{opacity:0; transition:opacity .6s ease;}
   .cake-scene.done .smoke{opacity:1; animation:rise 1.6s ease-out infinite;}
@@ -1208,7 +1211,7 @@
               <rect x="84" y="56" width="8" height="42" rx="3" fill="#FF6B40"/>
               <rect x="84" y="64" width="8" height="5" fill="#FFF4D6"/>
               <rect x="84" y="78" width="8" height="5" fill="#FFF4D6"/>
-              <g class="flame" data-flame style="--flame-delay:0s">
+              <g class="flame" data-flame style="--flame-delay:0s;--flame-speed:.92s">
                 <path d="M88 34 C95 42 95 50 88 56 C81 50 81 42 88 34Z" fill="#FFD34D"/>
                 <path d="M88 42 C91 46 91 51 88 55 C85 51 85 46 88 42Z" fill="#FF8A3D"/>
                 <circle class="smoke" cx="88" cy="36" r="5" fill="#B8AFA6"/>
@@ -1218,7 +1221,7 @@
               <rect x="106" y="48" width="8" height="50" rx="3" fill="#8BC7B4"/>
               <rect x="106" y="58" width="8" height="5" fill="#FFF4D6"/>
               <rect x="106" y="74" width="8" height="5" fill="#FFF4D6"/>
-              <g class="flame" data-flame style="--flame-delay:-.4s">
+              <g class="flame" data-flame style="--flame-delay:-.4s;--flame-speed:1.08s">
                 <path d="M110 26 C117 34 117 42 110 48 C103 42 103 34 110 26Z" fill="#FFD34D"/>
                 <path d="M110 34 C113 38 113 43 110 47 C107 43 107 38 110 34Z" fill="#FF8A3D"/>
                 <circle class="smoke" cx="110" cy="28" r="5" fill="#B8AFA6"/>
@@ -1228,7 +1231,7 @@
               <rect x="128" y="48" width="8" height="50" rx="3" fill="#FFD34D"/>
               <rect x="128" y="58" width="8" height="5" fill="#FFF4D6"/>
               <rect x="128" y="74" width="8" height="5" fill="#FFF4D6"/>
-              <g class="flame" data-flame style="--flame-delay:-.8s">
+              <g class="flame" data-flame style="--flame-delay:-.8s;--flame-speed:.84s">
                 <path d="M132 26 C139 34 139 42 132 48 C125 42 125 34 132 26Z" fill="#FFD34D"/>
                 <path d="M132 34 C135 38 135 43 132 47 C129 43 129 38 132 34Z" fill="#FF8A3D"/>
                 <circle class="smoke" cx="132" cy="28" r="5" fill="#B8AFA6"/>
@@ -1238,7 +1241,7 @@
               <rect x="150" y="56" width="8" height="42" rx="3" fill="#B58BE0"/>
               <rect x="150" y="64" width="8" height="5" fill="#FFF4D6"/>
               <rect x="150" y="78" width="8" height="5" fill="#FFF4D6"/>
-              <g class="flame" data-flame style="--flame-delay:-.2s">
+              <g class="flame" data-flame style="--flame-delay:-.2s;--flame-speed:1.02s">
                 <path d="M154 34 C161 42 161 50 154 56 C147 50 147 42 154 34Z" fill="#FFD34D"/>
                 <path d="M154 42 C157 46 157 51 154 55 C151 51 151 46 154 42Z" fill="#FF8A3D"/>
                 <circle class="smoke" cx="154" cy="36" r="5" fill="#B8AFA6"/>
