@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday Krisna</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#ffe4ed,#f5e8ff);color:#65334d;font-family:system-ui,sans-serif;display:grid;place-items:center;padding:18px;text-align:center}main{width:min(100%,560px);background:#fff9fc;border:1px solid #fff;border-radius:30px;box-shadow:0 15px 55px #813b6126;padding:clamp(22px,6vw,42px)}h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.12;margin:.4em 0}p{line-height:1.65}small{letter-spacing:.12em;font-weight:650}.icon{font-size:clamp(3.5rem,16vw,6rem);display:block;margin:16px auto}button,a{border:0;border-radius:30px;background:#a44069;color:white;padding:13px 22px;font:inherit;font-weight:650;cursor:pointer;text-decoration:none}button:disabled{opacity:.4;cursor:default}nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}nav button{background:#ead3df;color:#65334d}.balloons{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.balloons button{font-size:1.7rem;padding:10px}.letter{background:#fce8f0;padding:12px 16px;border-radius:16px}[hidden]{display:none!important}.dots{display:flex;gap:6px;justify-content:center;margin-top:20px}.dots i{width:8px;height:8px;border-radius:50%;background:#d8afc3}.dots i.on{background:#a44069}
+</style>
+<style>
+#photoHeart{width:min(100%,370px);margin:20px auto;display:grid;grid-template-columns:repeat(15,1fr);gap:3px;aspect-ratio:1.08}
+#photoHeart .tile{border-radius:4px;overflow:hidden;min-width:0;box-shadow:0 1px 3px #63334b35}
+#photoHeart .tile svg{display:block;width:100%;height:100%;object-fit:cover}
+</style><main>
+<section>
+<small>STEP ONE</small><span class="icon">🎂</span><h1>Make a wish, Krisna!</h1>
+<p>Blow the candles — or just tap the cake 🕯️</p><button id="wish">Blow the candles</button>
+<p id="wishText" hidden>May this year bring you good things, long laughs, and dreams that come true one by one. ✨</p>
+</section>
+<section hidden>
+<small>A SWEET LITTLE LETTER FOR YOU</small><span class="icon">💌</span><h1>Something sweet just for you</h1>
+<button id="envelope">Open the letter</button>
+<div class="letter" id="letter" hidden><strong>HAPPY BIRTHDAY, KRISNA! 🎉</strong>
+<p>Happy birthday, sweet Krisna. Thank you for being you — patient, sweet, fun, and the kind of person who makes everything feel warmer just by being there.</p>
+<p>Here's to a year surrounded by good people, good health, and all the things you're working on slowly finding their way.</p>
+<p>May your days always be as sweet as your smile, and the world as gentle to you as you are to others. May this be your favorite year yet. 💛</p><p>— always, for you ♥</p></div>
+</section>
+<section hidden>
+<small>REASONS YOU'RE SO SPECIAL</small><h1>Pop all the balloons</h1><p>Each balloon hides one little thing about you. 🎈</p>
+<div class="balloons" id="balloons"></div><p id="reason" aria-live="polite"></p>
+</section>
+<section hidden>
+<small>IT'S YOUR DAY</small><h1>29 · 12</h1>
+<div id="photoHeart" role="img" aria-label="Heart-shaped collage of placeholder photos"></div>
+<p>every little moment, with you ♥</p>
+</section>
+<section hidden><small>FOR YOU ♥</small><span class="icon">🥳 💌</span><h1>Woow January 2026</h1>
+<div id="calendar" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px"></div><p>MISS U ♥</p></section>
+<section hidden><small>KEEP THIS SOMEWHERE SAFE</small><span class="icon">🏆</span><small>OFFICIAL CERTIFICATE</small><h1>World's Best Krisna</h1>
+<p>Awarded with so much pride to someone who makes ordinary days feel brighter just by being in them.</p><small>29 · 12 · 2026</small><h1>Happy Birthday, Krisna! 🥳</h1>
+<p>May every good wish come true. You deserve all the good things, Krisna. 🤍</p><button id="replay">Replay from the start ↺</button></section>
+<nav><button id="prev">← Back</button><button id="next">Next →</button></nav><div class="dots" id="dots"></div><p><small id="count"></small></p>
+</main>
+<script>
+const sections=[...document.querySelectorAll('section')];let page=0;
+function show(n){page=Math.max(0,Math.min(5,n));sections.forEach((s,i)=>s.hidden=i!==page);prev.disabled=page===0;next.hidden=page===5;count.textContent=(page+1)+' / 6';dots.innerHTML=sections.map((_,i)=>'<i class="'+(i===page?'on':'')+'"></i>').join('');window.scrollTo(0,0)}
+prev.onclick=()=>show(page-1);next.onclick=()=>show(page+1);replay.onclick=()=>show(0);
+wish.onclick=()=>{wishText.hidden=false;wish.hidden=true};envelope.onclick=()=>{letter.hidden=false;envelope.hidden=true};
+const reasons=["You make ordinary days so much fun.","Your laugh is so contagious.","You're always there for the people you love.","The way you care is so genuine.","You deserve to be happy — today and always."];let popped=0;
+reasons.forEach((r)=>{const b=document.createElement('button');b.textContent='🎈';b.setAttribute('aria-label','Pop balloon');b.onclick=()=>{b.disabled=true;b.textContent='✨';popped++;reason.textContent=r+(popped===5?" 💛":"")};balloons.append(b)});
+['Sun','Mon','Tue','Wed','Thu','Fri','Sat',...Array(4).fill(''),...Array.from({length:31},(_,i)=>i+1)].forEach(x=>{const cell=document.createElement('span');cell.textContent=x;cell.style.padding='5px 0';calendar.append(cell)});
+show(0);
+</script>
+<script>
+(function(){
+const heart=document.getElementById('photoHeart');
+const palettes=[['#f7b5c8','#b75d84','#ffe5b4'],['#c8b9ec','#8064ae','#ffdfca'],['#a9d8df','#668cae','#ffedbd'],['#f4c4a5','#ce7180','#ffe5b2'],['#dfb5d9','#9e659a','#fff0ca']];
+const rows=[
+'001110001110000',
+'011111011111000',
+'111111111111100',
+'111111111111110',
+'111111111111110',
+'111111111111110',
+'011111111111100',
+'011111111111100',
+'001111111111000',
+'000111111110000',
+'000011111100000',
+'000001111000000',
+'000000110000000',
+'000000100000000'
+];
+let n=0;
+rows.forEach(row=>{for(const cell of row){const tile=document.createElement('div');if(cell==='1'){
+const [sky,hill,sun]=palettes[n%palettes.length];const shift=7+(n*7)%16;
+tile.className='tile';tile.title='Photo placeholder '+(++n);
+tile.innerHTML='<svg viewBox="0 0 32 32" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="32" height="32" fill="'+sky+'"/><circle cx="'+shift+'" cy="9" r="4" fill="'+sun+'"/><path d="M0 25 L11 13 L22 25 L27 18 L32 24 V32 H0Z" fill="'+hill+'"/><path d="M0 29 L12 22 L23 28 L32 24 V32 H0Z" fill="#553a66" opacity=".42"/></svg>';
+}heart.append(tile)}});
+})();
+</script></html>
+
