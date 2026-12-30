@@ -936,6 +936,44 @@
   }
   .new-year-note{background:linear-gradient(155deg,#fffaf0,#ffe2e7);}
 
+
+  .calendar-scene{position:relative; width:100%;}
+  .calendar-scene .calendar-background{display:block; width:100%; height:auto;}
+  .calendar-secret{
+    position:absolute; left:11%; top:31%; width:40%; height:38%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:5%; color:#f7c5d1; text-align:center; opacity:0;
+    transition:opacity .45s ease .12s; pointer-events:none;
+  }
+  .calendar-secret strong{
+    font-family:"Segoe Script","Brush Script MT",Georgia,serif;
+    font-style:italic; font-size:clamp(13px,4.4vw,26px); line-height:1.2;
+  }
+  .calendar-secret span{font-size:clamp(12px,3vw,20px); color:#f6a6bc;}
+  .calendar-scene .calendar-paper{
+    position:absolute; left:9.6486%; top:28.6458%; width:42.764%; height:42.0139%;
+    transform-origin:12% 8%;
+    transition:transform .65s cubic-bezier(.2,.75,.25,1), opacity .45s ease, filter .45s ease;
+    pointer-events:none;
+  }
+  .calendar-lift{
+    position:absolute; left:9.6486%; top:28.6458%; width:42.764%; height:42.0139%;
+    padding:0; background:transparent; border:0; cursor:pointer;
+  }
+  .calendar-lift:focus-visible{outline:2px solid #ffe0e9; outline-offset:2px;}
+  .calendar-scene.lifted .calendar-paper{
+    transform:translate(-5%, -20%) rotate(-12deg) scale(.83);
+    opacity:0; filter:drop-shadow(0 7px 5px #24170c66);
+  }
+  .calendar-scene.lifted .calendar-secret{opacity:1;}
+  .calendar-sticker{animation:calendarFloat 5s ease-in-out infinite;}
+  .calendar-sticker.heart-b,.calendar-sticker.spark{animation-delay:-2.5s;}
+  @keyframes calendarFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+  @media (prefers-reduced-motion:reduce){
+    .calendar-sticker{animation:none;}
+    .calendar-scene .calendar-paper,.calendar-secret{transition:none;}
+  }
+
 </style>
 </head>
 <body>
@@ -1111,8 +1149,20 @@
       <span class="calendar-sticker heart-c" aria-hidden="true"><svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 42C18 36 3 26 3 14C3 3 17 1 24 11C31 1 45 3 45 14C45 26 30 37 24 42Z" fill="#f49bb3" stroke="#fff4dc" stroke-width="5" stroke-linejoin="round"/><path d="M10 13Q13 7 18 10" fill="none" stroke="#ffe1e8" stroke-width="2.5" stroke-linecap="round"/></svg></span>
       <span class="calendar-sticker spark" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3L29 18L44 24L29 29L24 45L18 29L3 24L18 18Z" fill="#ffd387" stroke="#fff4dc" stroke-width="5" stroke-linejoin="round"/></svg></span>
       <div class="reference-calendar-art">
-        <img src="january-2027-scrapbook.png" alt="Scrapbook January 1, 2027, with a vintage calendar and a clock covered in MISS U." />
-
+        <div class="calendar-scene" id="calendarScene">
+          <img class="calendar-background" src="calendar-lift-background.png"
+            alt="January 2027 scrapbook with a MISS U clock." />
+          <div class="calendar-secret" id="calendarSecret" aria-hidden="true">
+            <span aria-hidden="true">✦</span>
+            <strong>A fresh year,<br>a fresh start.</strong>
+            <span aria-hidden="true">♥</span>
+          </div>
+          <img class="calendar-paper" src="calendar-lift-paper.png"
+            alt="Calendar with a magnifying glass over January 1, 2027." />
+          <button class="calendar-lift" id="calendarLift" type="button"
+            aria-label="Lift the calendar page" aria-expanded="false"
+            aria-controls="calendarSecret"></button>
+        </div>
       </div>
     </section>
 
@@ -1202,6 +1252,18 @@
   const zonePrev = document.getElementById("zonePrev");
   const zoneNext = document.getElementById("zoneNext");
   let current = 0;
+
+  const calendarScene = document.getElementById("calendarScene");
+  const calendarLift = document.getElementById("calendarLift");
+  const calendarSecret = document.getElementById("calendarSecret");
+  if (calendarScene && calendarLift && calendarSecret) {
+    calendarLift.addEventListener("click", () => {
+      const lifted = calendarScene.classList.toggle("lifted");
+      calendarLift.setAttribute("aria-expanded", String(lifted));
+      calendarLift.setAttribute("aria-label", lifted ? "Lower the calendar page" : "Lift the calendar page");
+      calendarSecret.setAttribute("aria-hidden", String(!lifted));
+    });
+  }
 
   const navigationGuide = document.getElementById("navigationGuide");
   let guideTimer;
