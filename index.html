@@ -1512,58 +1512,57 @@
       }));
     });
 
-    // Keep the layout stable while revealing text one character at a time.
-    function prepareTypeLetters(element) {
-      if (element.querySelector(".type-letter")) return [...element.querySelectorAll(".type-letter")];
+    // Reveal whole words in place, keeping spaces and line breaks intact.
+    function prepareTypeWords(element) {
+      if (element.querySelector(".type-word")) return [...element.querySelectorAll(".type-word")];
       const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
       const nodes = [];
       while (walker.nextNode()) {
         if (walker.currentNode.textContent.trim()) nodes.push(walker.currentNode);
       }
-      const letters = [];
-      const segmenter = typeof Intl.Segmenter === "function"
-        ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+      const words = [];
       nodes.forEach((node) => {
-        const text = node.textContent;
-        const chars = segmenter ? [...segmenter.segment(text)].map((part) => part.segment) : Array.from(text);
         const fragment = document.createDocumentFragment();
-        chars.forEach((char) => {
-          const span = document.createElement("span");
-          span.className = "type-letter";
-          span.textContent = char;
-          fragment.appendChild(span);
-          letters.push(span);
+        node.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            fragment.appendChild(document.createTextNode(part));
+          } else {
+            const span = document.createElement("span");
+            span.className = "type-word";
+            span.textContent = part;
+            fragment.appendChild(span);
+            words.push(span);
+          }
         });
         node.replaceWith(fragment);
       });
-      return letters;
+      return words;
     }
 
     const textBlocks = [...slide.querySelectorAll(
       ".eyebrow, h2, .sub, .env-hint, #cakeHint, .birthday-sky-caption, .closing-note p"
     )];
-    // Type in reading order, with a short pause between text blocks.
-    let typingTime = 280;
+    let typingTime = 180;
     textBlocks.forEach((block) => {
-      const letters = prepareTypeLetters(block);
-      if (!letters.length) return;
-      const interval = letters.length > 55 ? 55 : 85;
-      letters.forEach((letter, i) => {
-        entranceAnimations.push(letter.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: 1, delay: typingTime + i * interval,
-          fill: "backwards", easing: "linear"
+      const words = prepareTypeWords(block);
+      if (!words.length) return;
+      const interval = words.length > 12 ? 75 : 105;
+      words.forEach((word, i) => {
+        entranceAnimations.push(word.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 75, delay: typingTime + i * interval,
+          fill: "backwards", easing: "ease-out"
         }));
       });
-      typingTime += letters.length * interval + 180;
+      typingTime += words.length * interval + 110;
     });
 
-    // Reveal the hand-lettered calendar title in distinct strokes.
     const lettering = slide.querySelector(".birthday-sky-title img");
     if (lettering) {
       entranceAnimations.push(lettering.animate([
         { clipPath: "inset(0 100% 0 0)" },
         { clipPath: "inset(0 0 0 0)" }
-      ], { duration: 1700, delay: 950, easing: "steps(16, end)", fill: "backwards" }));
+      ], { duration: 600, delay: 300, easing: "steps(3, end)", fill: "backwards" }));
     }
 
     // The calendar dates appear in short rows after the paper arrives.
