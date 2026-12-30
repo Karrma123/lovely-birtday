@@ -143,9 +143,9 @@
 
   /* ================= ENVELOPE (start slide) ================= */
   /* safe-centering: centered when it fits, scroll from the top when open */
-  #envSlide{justify-content:flex-start;}
-  #envSlide .env-head{margin-top:auto; display:flex; flex-direction:column; align-items:center;}
-  #envSlide .env-hint{margin-bottom:auto;}
+  #envSlide, #apologySlide{justify-content:flex-start;}
+  #envSlide .env-head, #apologySlide .env-head{margin-top:auto; display:flex; flex-direction:column; align-items:center;}
+  #envSlide .env-hint, #apologySlide .env-hint{margin-bottom:auto;}
 
   /* envelope sits at the bottom of the scene; the letter peeks ABOVE it, below the header */
   .env-scene{
@@ -1348,19 +1348,24 @@
       <p class="birthday-sky-caption">1 Januari · Ulang tahun Krisna ♥</p>
     </section>
 
-    <!-- 6 · A NOTE -->
-    <section class="slide right closing-slide" data-step="6">
+    <!-- 6 · APOLOGY LETTER -->
+    <section class="slide right" data-step="6" id="apologySlide">
       <div class="lp-deco" aria-hidden="true">
         <span class="lp-blob b1"></span><span class="lp-blob b2"></span>
         <span class="lp-heart h1">♥</span><span class="lp-spark s1">✦</span>
       </div>
-      <div class="closing-note">
-        <span class="closing-icon" aria-hidden="true">💌</span>
+      <div class="env-head">
         <p class="eyebrow">Catatan kecil</p>
         <h2 class="display title-md">Maaf ya</h2>
-        <p>Maaf ya, aku sudah bikin kamu ngambek. Aku nggak bermaksud menyakiti perasaanmu, dan seharusnya aku bisa bersikap lebih baik.</p>
-        <p>Semoga kita bisa memulai tahun baru dengan hati yang lebih ringan. Nggak apa-apa kalau kamu butuh waktu. 🤍</p>
       </div>
+      <div id="apologyEnvelopeMount"></div>
+      <p class="env-hint" id="apologyHint">Ketuk amplop untuk membukanya</p>
+      <template id="apologyLetterContent">
+        <div class="lh">Maaf yaa ❤️</div>
+        <p>Maaf yaa selama ini aku ternyata menyakiti hati kamu tapi aku gapernah sadar akan hal itu aku benar benar minta maaf,dan juga atas kejadian kemarin sebelum kamu pulang dari jogja ternyata becandaan aku emang terlalu keras buat dibecandain.</p>
+        <p>setelah aku teliti emang kata kata aku nusuk hati banget but im sorryy sayangg aku hanyaa manusia biasa pasti bisa membuat kesalahan dan aku janji bakalan jadi orang yang lebih baik untuk kamu kedepannya.</p>
+        <p>tolong kasi aku kesempatan buat ngebuktiin semua ini, i lovee you sayangg❤️❤️</p>
+      </template>
     </section>
 
     <!-- 7 · NEW YEAR -->
@@ -1416,6 +1421,17 @@
   // Order: cake first, then the envelope.
   const stageEl = document.getElementById("stage");
   const envSection = document.getElementById("envSlide");
+  // Reuse the same envelope artwork for the apology letter.
+  const apologyEnvelope = document.getElementById("envScene").cloneNode(true);
+  apologyEnvelope.innerHTML = apologyEnvelope.innerHTML
+    .replaceAll("envGrad", "apologyEnvGrad")
+    .replaceAll("flapGrad", "apologyFlapGrad");
+  apologyEnvelope.id = "apologyScene";
+  apologyEnvelope.querySelector(".env-letter").id = "apologyLetter";
+  apologyEnvelope.querySelector(".env-letter").innerHTML =
+    document.getElementById("apologyLetterContent").innerHTML;
+  apologyEnvelope.querySelector(".env-click").id = "apologyClick";
+  document.getElementById("apologyEnvelopeMount").replaceWith(apologyEnvelope);
   const cakeSection = document.getElementById("cakeScene").closest(".slide");
   if (stageEl && envSection && cakeSection) {
     stageEl.insertBefore(cakeSection, envSection);
@@ -1483,7 +1499,7 @@
     let pieces;
     if (slide.querySelector("#cakeScene")) {
       pieces = [".eyebrow", ".wish-title", ".cake-scene", "#cakeHint"];
-    } else if (slide.querySelector("#envScene")) {
+    } else if (slide.querySelector(".env-scene")) {
       pieces = [".env-head", ".env-scene", ".env-hint"];
     } else if (slide.querySelector(".reasons-grid")) {
       pieces = [".eyebrow", ".title-md", ".sub", ".reason"];
@@ -1696,10 +1712,10 @@
   addEventListener("resize", fitLetter);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLetter);
 
-  function openPreview() {
+  function openPreview(letter = envLetter) {
     if (modalOpen) return;
     modalOpen = true;
-    lmContent.innerHTML = envLetter.innerHTML +
+    lmContent.innerHTML = letter.innerHTML +
       '<button class="lm-done" id="lmDone" type="button">Tutup surat ♥</button>';
     letterModal.classList.add("open");
     letterModal.setAttribute("aria-hidden", "false");
@@ -1715,6 +1731,18 @@
     letterModal.setAttribute("aria-hidden", "true");
   }
   lmBackdrop.addEventListener("click", closePreview);
+
+  const apologyClick = document.getElementById("apologyClick");
+  const apologyLetter = document.getElementById("apologyLetter");
+  const apologyHint = document.getElementById("apologyHint");
+  apologyClick.addEventListener("click", () => {
+    if (apologyEnvelope.classList.contains("open")) {
+      openPreview(apologyLetter);
+      return;
+    }
+    apologyEnvelope.classList.add("open");
+    apologyHint.textContent = "Ketuk lagi untuk membaca suratnya 💌";
+  });
 
   // drag the peeking letter down to tuck it back into the envelope
   let dragFromY = 0;
