@@ -1037,21 +1037,21 @@
     border-right:1px solid #92765c; border-bottom:1px solid #92765c;
   }
   .birthday-calendar-grid .sunday,.birthday-calendar-grid .holiday{color:#a13538;}
-  .birthday-calendar-grid .holiday:not(.date-one)::before{
-    content:""; position:absolute; inset:1px 2px; border:1.5px solid #a13538;
-    border-radius:48% 54% 49% 53%; transform:rotate(-12deg);
-  }
+
   .birthday-calendar-grid .date-one::before{
     content:""; position:absolute; inset:1px 2px; border:1.5px solid #a13538;
     border-radius:48% 54% 49% 53%; transform:rotate(-12deg);
   }
   .birthday-calendar-grid .date-one span{position:relative;}
-  .holiday-stamp{
-    font-family:monospace; font-size:clamp(6px,1.8vw,8px); font-weight:900;
-    letter-spacing:-.04em; line-height:1; transform:rotate(-9deg); margin-top:1px;
-    border:1px solid #a13538; padding:1px 2px; border-radius:1px;
-    color:#a13538;
+  .birthday-calendar-grid .date-one{
+    font-size:clamp(21px,5.8vw,27px); font-weight:800;
+    background:rgba(224,124,134,.13);
   }
+  .birthday-calendar-grid .date-one::after{
+    content:"♥"; position:absolute; top:0; right:2px;
+    font-size:10px; color:#a13538; transform:rotate(12deg);
+  }
+
   @media (max-height:570px){
     .birthday-calendar{padding:10px 12px; margin:5px 0;}
     .birthday-calendar-grid .date-cell{height:29px;}
@@ -1286,13 +1286,13 @@
       </svg>
       <p class="eyebrow">A birthday page</p>
       <h2 class="birthday-sky-title"><img src="birthday-lettering.png" alt="It's your birthday" /></h2>
-      <div class="birthday-calendar" role="group" aria-label="January 2027 calendar, birthday on January 1">
+      <div class="birthday-calendar" role="group" aria-label="January 2027 calendar, Krisna’s birthday on January 1">
         <div class="birthday-calendar-head">
           <p class="birthday-calendar-month">January</p><span class="birthday-calendar-year">2027</span>
         </div>
-        <div class="birthday-calendar-grid"><span class="week-label">Su</span><span class="week-label">Mo</span><span class="week-label">Tu</span><span class="week-label">We</span><span class="week-label">Th</span><span class="week-label">Fr</span><span class="week-label">Sa</span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell date-one holiday" title="Tahun Baru Masehi"><span>1</span><span class="holiday-stamp" aria-label="Libur nasional: Tahun Baru Masehi">LIBUR</span></span><span class="date-cell"><span>2</span></span><span class="date-cell sunday"><span>3</span></span><span class="date-cell"><span>4</span></span><span class="date-cell holiday" title="Isra Mikraj"><span>5</span><span class="holiday-stamp" aria-label="Libur nasional: Isra Mikraj">LIBUR</span></span><span class="date-cell"><span>6</span></span><span class="date-cell"><span>7</span></span><span class="date-cell"><span>8</span></span><span class="date-cell"><span>9</span></span><span class="date-cell sunday"><span>10</span></span><span class="date-cell"><span>11</span></span><span class="date-cell"><span>12</span></span><span class="date-cell"><span>13</span></span><span class="date-cell"><span>14</span></span><span class="date-cell"><span>15</span></span><span class="date-cell"><span>16</span></span><span class="date-cell sunday"><span>17</span></span><span class="date-cell"><span>18</span></span><span class="date-cell"><span>19</span></span><span class="date-cell"><span>20</span></span><span class="date-cell"><span>21</span></span><span class="date-cell"><span>22</span></span><span class="date-cell"><span>23</span></span><span class="date-cell sunday"><span>24</span></span><span class="date-cell"><span>25</span></span><span class="date-cell"><span>26</span></span><span class="date-cell"><span>27</span></span><span class="date-cell"><span>28</span></span><span class="date-cell"><span>29</span></span><span class="date-cell"><span>30</span></span><span class="date-cell sunday"><span>31</span></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span></div>
+        <div class="birthday-calendar-grid"><span class="week-label">Su</span><span class="week-label">Mo</span><span class="week-label">Tu</span><span class="week-label">We</span><span class="week-label">Th</span><span class="week-label">Fr</span><span class="week-label">Sa</span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell date-one holiday" title="Krisna’s birthday"><span>1</span></span><span class="date-cell"><span>2</span></span><span class="date-cell sunday"><span>3</span></span><span class="date-cell"><span>4</span></span><span class="date-cell holiday" title="Isra Mikraj"><span>5</span></span><span class="date-cell"><span>6</span></span><span class="date-cell"><span>7</span></span><span class="date-cell"><span>8</span></span><span class="date-cell"><span>9</span></span><span class="date-cell sunday"><span>10</span></span><span class="date-cell"><span>11</span></span><span class="date-cell"><span>12</span></span><span class="date-cell"><span>13</span></span><span class="date-cell"><span>14</span></span><span class="date-cell"><span>15</span></span><span class="date-cell"><span>16</span></span><span class="date-cell sunday"><span>17</span></span><span class="date-cell"><span>18</span></span><span class="date-cell"><span>19</span></span><span class="date-cell"><span>20</span></span><span class="date-cell"><span>21</span></span><span class="date-cell"><span>22</span></span><span class="date-cell"><span>23</span></span><span class="date-cell sunday"><span>24</span></span><span class="date-cell"><span>25</span></span><span class="date-cell"><span>26</span></span><span class="date-cell"><span>27</span></span><span class="date-cell"><span>28</span></span><span class="date-cell"><span>29</span></span><span class="date-cell"><span>30</span></span><span class="date-cell sunday"><span>31</span></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span></div>
       </div>
-      <p class="birthday-sky-caption">A whole new year of you.</p>
+      <p class="birthday-sky-caption">January 1 · Krisna’s birthday ♥</p>
     </section>
 
     <!-- 6 · A NOTE -->
