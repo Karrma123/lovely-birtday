@@ -428,21 +428,7 @@
     cursor:pointer; -webkit-tap-highlight-color:transparent;
   }
   .cake-scene svg{width:100%; height:100%; overflow:visible;}
-  .flame{
-    transform-box:fill-box; transform-origin:50% 100%;
-    animation:flameBreathe var(--flame-speed, .95s) ease-in-out infinite alternate;
-    animation-delay:var(--flame-delay, 0s);
-    will-change:transform;
-  }
-  @keyframes flameBreathe{
-    0%{transform:scale(.88,.86) rotate(-2deg);}
-    48%{transform:scale(1.02,1.04) rotate(1deg);}
-    100%{transform:scale(1.08,1.18) rotate(2deg);}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .flame{animation:none; will-change:auto;}
-  }
-  .flame.out{opacity:0; transform:scale(.2); transition:all .5s ease; animation:none;}
+  .flame.out{opacity:0; transition:opacity .45s ease;}
   .smoke{opacity:0; transition:opacity .6s ease;}
   .cake-scene.done .smoke{opacity:1; animation:rise 1.6s ease-out infinite;}
   @keyframes rise{0%{transform:translateY(0); opacity:.6} 100%{transform:translateY(-26px); opacity:0}}
@@ -1211,9 +1197,21 @@
               <rect x="84" y="56" width="8" height="42" rx="3" fill="#FF6B40"/>
               <rect x="84" y="64" width="8" height="5" fill="#FFF4D6"/>
               <rect x="84" y="78" width="8" height="5" fill="#FFF4D6"/>
-              <g class="flame" data-flame style="--flame-delay:0s;--flame-speed:.92s">
+              <g class="flame" data-flame>
+                <g transform="translate(88 56)">
+                  <g>
+                    <animateTransform data-flame-motion attributeName="transform" type="scale"
+                      begin="indefinite" dur="1.05s" repeatCount="indefinite"
+                      values="1 1; .87 .85; 1.09 1.19; .95 .94; 1 1"
+                      keyTimes="0;.28;.55;.78;1" calcMode="spline"
+                      keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
+                    <g transform="translate(-88 -56)">
                 <path d="M88 34 C95 42 95 50 88 56 C81 50 81 42 88 34Z" fill="#FFD34D"/>
                 <path d="M88 42 C91 46 91 51 88 55 C85 51 85 46 88 42Z" fill="#FF8A3D"/>
+
+              </g>
+                  </g>
+                </g>
                 <circle class="smoke" cx="88" cy="36" r="5" fill="#B8AFA6"/>
               </g>
             </g>
@@ -1221,9 +1219,21 @@
               <rect x="106" y="48" width="8" height="50" rx="3" fill="#8BC7B4"/>
               <rect x="106" y="58" width="8" height="5" fill="#FFF4D6"/>
               <rect x="106" y="74" width="8" height="5" fill="#FFF4D6"/>
-              <g class="flame" data-flame style="--flame-delay:-.4s;--flame-speed:1.08s">
+              <g class="flame" data-flame>
+                <g transform="translate(110 48)">
+                  <g>
+                    <animateTransform data-flame-motion attributeName="transform" type="scale"
+                      begin="indefinite" dur=".92s" repeatCount="indefinite"
+                      values="1 1; .87 .85; 1.09 1.19; .95 .94; 1 1"
+                      keyTimes="0;.28;.55;.78;1" calcMode="spline"
+                      keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
+                    <g transform="translate(-110 -48)">
                 <path d="M110 26 C117 34 117 42 110 48 C103 42 103 34 110 26Z" fill="#FFD34D"/>
                 <path d="M110 34 C113 38 113 43 110 47 C107 43 107 38 110 34Z" fill="#FF8A3D"/>
+
+              </g>
+                  </g>
+                </g>
                 <circle class="smoke" cx="110" cy="28" r="5" fill="#B8AFA6"/>
               </g>
             </g>
@@ -1231,9 +1241,21 @@
               <rect x="128" y="48" width="8" height="50" rx="3" fill="#FFD34D"/>
               <rect x="128" y="58" width="8" height="5" fill="#FFF4D6"/>
               <rect x="128" y="74" width="8" height="5" fill="#FFF4D6"/>
-              <g class="flame" data-flame style="--flame-delay:-.8s;--flame-speed:.84s">
+              <g class="flame" data-flame>
+                <g transform="translate(132 48)">
+                  <g>
+                    <animateTransform data-flame-motion attributeName="transform" type="scale"
+                      begin="indefinite" dur="1.18s" repeatCount="indefinite"
+                      values="1 1; .87 .85; 1.09 1.19; .95 .94; 1 1"
+                      keyTimes="0;.28;.55;.78;1" calcMode="spline"
+                      keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
+                    <g transform="translate(-132 -48)">
                 <path d="M132 26 C139 34 139 42 132 48 C125 42 125 34 132 26Z" fill="#FFD34D"/>
                 <path d="M132 34 C135 38 135 43 132 47 C129 43 129 38 132 34Z" fill="#FF8A3D"/>
+
+              </g>
+                  </g>
+                </g>
                 <circle class="smoke" cx="132" cy="28" r="5" fill="#B8AFA6"/>
               </g>
             </g>
@@ -1241,9 +1263,21 @@
               <rect x="150" y="56" width="8" height="42" rx="3" fill="#B58BE0"/>
               <rect x="150" y="64" width="8" height="5" fill="#FFF4D6"/>
               <rect x="150" y="78" width="8" height="5" fill="#FFF4D6"/>
-              <g class="flame" data-flame style="--flame-delay:-.2s;--flame-speed:1.02s">
+              <g class="flame" data-flame>
+                <g transform="translate(154 56)">
+                  <g>
+                    <animateTransform data-flame-motion attributeName="transform" type="scale"
+                      begin="indefinite" dur="1.01s" repeatCount="indefinite"
+                      values="1 1; .87 .85; 1.09 1.19; .95 .94; 1 1"
+                      keyTimes="0;.28;.55;.78;1" calcMode="spline"
+                      keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
+                    <g transform="translate(-154 -56)">
                 <path d="M154 34 C161 42 161 50 154 56 C147 50 147 42 154 34Z" fill="#FFD34D"/>
                 <path d="M154 42 C157 46 157 51 154 55 C151 51 151 46 154 42Z" fill="#FF8A3D"/>
+
+              </g>
+                  </g>
+                </g>
                 <circle class="smoke" cx="154" cy="36" r="5" fill="#B8AFA6"/>
               </g>
             </g>
@@ -1582,6 +1616,25 @@
 
   // ---------- cake ----------
   const cakeScene = document.getElementById("cakeScene");
+  // Animate each flame around the wick, independently of SVG CSS transforms.
+  const flameMotions = [...cakeScene.querySelectorAll("[data-flame-motion]")];
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function updateFlameMotion() {
+    flameMotions.forEach((motion) => {
+      if (motionPreference.matches) {
+        motion.setAttribute("dur", "2.4s");
+      } else {
+        motion.setAttribute("dur", motion.dataset.normalDuration);
+      }
+      if (typeof motion.beginElement === "function") motion.beginElement();
+    });
+  }
+  flameMotions.forEach((motion) => {
+    motion.dataset.normalDuration = motion.getAttribute("dur");
+  });
+  updateFlameMotion();
+  if (motionPreference.addEventListener) motionPreference.addEventListener("change", updateFlameMotion);
+
   const cakeHint = document.getElementById("cakeHint");
   const cakeTitle = document.getElementById("cakeTitle");
   let blown = false;
