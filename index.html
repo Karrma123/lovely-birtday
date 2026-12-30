@@ -835,15 +835,42 @@
   #confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:60;}
 
   .reference-calendar-slide{
-    background:#151619;
+    background:#edb9c9 url("calendar-lace-tile.png") center / 475px 72px repeat;
     padding:44px 0 62px;
     justify-content:center;
+    isolation:isolate;
+  }
+  .reference-calendar-slide::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(155deg,rgba(255,226,233,.16),transparent 45%,rgba(164,77,111,.12));
   }
   .reference-calendar-art{
     position:relative;
-    width:100%;
-    max-width:560px;
+    width:94%;
+    max-width:526px;
     flex:none;
+    z-index:2;
+    padding:4px;
+    background:#fff0df;
+    border-radius:5px;
+    box-shadow:0 8px 18px rgba(83,40,49,.26);
+    transform:rotate(-1deg);
+  }
+  .calendar-sticker{
+    position:absolute; z-index:3; pointer-events:none;
+    display:block; line-height:1;
+    filter:drop-shadow(0 3px 2px rgba(91,46,61,.25));
+  }
+  .calendar-sticker svg{
+    display:block; width:100%; height:100%; overflow:visible;
+  }
+  .calendar-sticker.heart-a{width:40px; left:12%; top:13%; transform:rotate(-19deg);}
+  .calendar-sticker.heart-b{width:30px; right:13%; top:19%; transform:rotate(16deg);}
+  .calendar-sticker.heart-c{width:42px; right:12%; bottom:14%; transform:rotate(18deg);}
+  .calendar-sticker.spark{width:28px; left:19%; bottom:16%; transform:rotate(-12deg);}
+  @media (max-height:560px){
+    .calendar-sticker{display:none;}
+    .reference-calendar-art{width:90%;}
   }
   .reference-calendar-art img{
     display:block;
@@ -1058,6 +1085,10 @@
 
     <!-- 5 · JANUARY SCRAPBOOK -->
     <section class="slide right reference-calendar-slide" data-step="5">
+      <span class="calendar-sticker heart-a" aria-hidden="true"><svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 42C18 36 3 26 3 14C3 3 17 1 24 11C31 1 45 3 45 14C45 26 30 37 24 42Z" fill="#f49bb3" stroke="#fff4dc" stroke-width="5" stroke-linejoin="round"/><path d="M10 13Q13 7 18 10" fill="none" stroke="#ffe1e8" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+      <span class="calendar-sticker heart-b" aria-hidden="true"><svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 42C18 36 3 26 3 14C3 3 17 1 24 11C31 1 45 3 45 14C45 26 30 37 24 42Z" fill="#f49bb3" stroke="#fff4dc" stroke-width="5" stroke-linejoin="round"/><path d="M10 13Q13 7 18 10" fill="none" stroke="#ffe1e8" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+      <span class="calendar-sticker heart-c" aria-hidden="true"><svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 42C18 36 3 26 3 14C3 3 17 1 24 11C31 1 45 3 45 14C45 26 30 37 24 42Z" fill="#f49bb3" stroke="#fff4dc" stroke-width="5" stroke-linejoin="round"/><path d="M10 13Q13 7 18 10" fill="none" stroke="#ffe1e8" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+      <span class="calendar-sticker spark" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3L29 18L44 24L29 29L24 45L18 29L3 24L18 18Z" fill="#ffd387" stroke="#fff4dc" stroke-width="5" stroke-linejoin="round"/></svg></span>
       <div class="reference-calendar-art">
         <img src="january-2027-magnified.png" alt="Scrapbook January 1, 2027, with a vintage calendar and a clock covered in MISS U." />
         <button class="reference-calendar-next" type="button" aria-label="Next slide"
