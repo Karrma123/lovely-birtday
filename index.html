@@ -1863,7 +1863,7 @@
 
   // Optional local photo paths, in the same order as HEART_TILES.
   // Leave entries empty to show the built-in placeholders.
-  const PHOTO_SOURCES = Array(15).fill("");
+  const PHOTO_SOURCES = Array.from({ length: 15 }, (_, i) => `photos/photo-${String(i + 1).padStart(2, "0")}.jpg`);
   // Mixed-size framed photos arranged in a heart, following the reference.
   const HEART_TILES = [
     [0.198947, 0.194451, 0.111167, 0.106891],
