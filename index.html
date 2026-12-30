@@ -999,8 +999,8 @@
     font-size:10px; letter-spacing:.17em; margin:0 0 10px;
   }
   .birthday-calendar{
-    position:relative; z-index:1; width:min(100%,340px); margin:10px 0;
-    padding:17px 15px 18px; transform:rotate(-2deg);
+    position:relative; z-index:1; width:min(100%,360px); margin:10px 0;
+    padding:17px 15px 18px; transform:none;
     background:#fff7e6 url("scrap-paper.png") repeat;
     box-shadow:2px 5px 0 #ddcbb1,3px 8px 10px #5b3a2926;
     clip-path:polygon(0 1%,12% 0,25% 1%,41% 0,59% 1%,75% 0,88% 1%,100% 0,99.6% 97%,96% 99%,80% 98%,65% 100%,48% 99%,32% 100%,17% 99%,0 100%);
@@ -1026,17 +1026,17 @@
     display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:0;
   }
   .birthday-calendar-grid .week-label{
-    font-family:monospace; font-size:10px; color:#8a6952; font-weight:700; padding:3px 0 7px;
+    font-family:monospace; font-size:11px; color:#684831; font-weight:700; padding:3px 0 7px;
   }
   .birthday-calendar-grid .date-cell{
     position:relative; display:grid; place-items:center;
     height:clamp(27px,8vw,36px); font-family:Georgia,serif;
-    font-size:clamp(15px,4.4vw,20px); color:#513723;
-    border-top:1px solid #bda78d70; border-right:1px solid #bda78d55;
+    font-size:clamp(17px,4.7vw,22px); font-weight:600; color:#402719;
+    border-top:1px solid #a58a70; border-right:1px solid #b49b82;
   }
-  .birthday-calendar-grid .date-one{color:#a83d52; font-weight:700; font-size:clamp(19px,5.5vw,25px);}
+  .birthday-calendar-grid .date-one{color:#9e304b; font-weight:800; font-size:clamp(19px,5.5vw,25px);}
   .birthday-calendar-grid .date-one::before{
-    content:""; position:absolute; inset:1px 8%; border:2px solid #be5e65;
+    content:""; position:absolute; inset:1px 8%; border:2px solid #a33f56;
     border-radius:47% 55% 49% 53%; transform:rotate(-18deg);
   }
   .birthday-calendar-grid .date-one span{position:relative;}
@@ -1051,6 +1051,38 @@
   .paper-doodle.right{width:55px; right:3%; bottom:20%; transform:rotate(14deg);}
   @media (max-height:570px){.paper-doodle{display:none;}.birthday-calendar{padding:10px 12px;}.birthday-sky-title{width:min(70%,260px);}}
 
+
+  .paper-doodle{overflow:visible;}
+  .paper-doodle.left .heart-beat{
+    transform-box:fill-box; transform-origin:center;
+    animation:paperHeartbeat 2.1s ease-in-out infinite;
+  }
+  .paper-doodle.left .heart-rays{
+    transform-box:fill-box; transform-origin:center;
+    animation:heartRays 2.1s ease-out infinite;
+    stroke-dasharray:12;
+  }
+  @keyframes paperHeartbeat{
+    0%,35%,70%,100%{transform:scale(1);}
+    43%{transform:scale(1.12);}
+    52%{transform:scale(.99);}
+    61%{transform:scale(1.07);}
+  }
+  @keyframes heartRays{
+    0%,35%,76%,100%{opacity:.35; transform:scale(.94); stroke-dashoffset:8;}
+    47%,62%{opacity:1; transform:scale(1.09); stroke-dashoffset:0;}
+  }
+  .paper-doodle.right .star-glow{
+    transform-box:fill-box; transform-origin:center;
+    animation:paperStarGlow 2.8s ease-in-out infinite;
+  }
+  @keyframes paperStarGlow{
+    0%,100%{filter:drop-shadow(0 0 1px #efc36b88); opacity:.85;}
+    50%{filter:drop-shadow(0 0 5px #ffd678) drop-shadow(0 0 9px #e9a95d99); opacity:1;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .paper-doodle .heart-beat,.paper-doodle .heart-rays,.paper-doodle .star-glow{animation:none;}
+  }
 </style>
 </head>
 <body>
@@ -1222,12 +1254,19 @@
     <!-- 5 · PRINTED BIRTHDAY CALENDAR -->
     <section class="slide right birthday-sky-slide" data-step="5">
       <svg class="paper-doodle left" viewBox="0 0 60 75" aria-hidden="true">
-        <path d="M30 23C15 7 1 22 14 36l16 14 16-14C59 22 45 7 30 23Z" fill="#dc8792" stroke="#9b534b" stroke-width="2"/>
-        <path d="M10 10l-5-7m22 8 1-9m18 11 7-8M15 55q13 11 28 4" fill="none" stroke="#9b534b" stroke-width="2" stroke-linecap="round"/>
+        <g class="heart-beat">
+          <path d="M30 23C15 7 1 22 14 36l16 14 16-14C59 22 45 7 30 23Z" fill="#dc8792" stroke="#9b534b" stroke-width="2"/>
+          <path d="M15 24q2-5 7-3" fill="none" stroke="#f7b7b9" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g class="heart-rays" fill="none" stroke="#9b534b" stroke-width="2" stroke-linecap="round">
+          <path d="M10 10l-5-7m22 8 1-9m18 11 7-8M15 55q13 11 28 4"/>
+        </g>
       </svg>
       <svg class="paper-doodle right" viewBox="0 0 65 70" aria-hidden="true">
-        <path d="M30 5l5 19 19 6-19 5-6 22-5-22-18-5 18-6Z" fill="#d6ad69" stroke="#936a42" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M52 45l2 7 7 2-7 2-2 8-2-8-7-2 7-2Z" fill="#d98890" stroke="#a45a53" stroke-width="1.5"/>
+        <g class="star-glow">
+          <path d="M30 5l5 19 19 6-19 5-6 22-5-22-18-5 18-6Z" fill="#e4b65e" stroke="#936a42" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M52 45l2 7 7 2-7 2-2 8-2-8-7-2 7-2Z" fill="#d98890" stroke="#a45a53" stroke-width="1.5"/>
+        </g>
       </svg>
       <p class="eyebrow">A birthday page</p>
       <h2 class="birthday-sky-title"><img src="birthday-lettering.png" alt="It's your birthday" /></h2>
