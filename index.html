@@ -1458,6 +1458,61 @@
   slides.forEach(() => dotsBox.appendChild(document.createElement("i")));
   const dots = [...dotsBox.children];
 
+  // Reveal each page in layers whenever it becomes active.
+  const entrancePreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let entranceAnimations = [];
+  function playSlideEntrance(index) {
+    entranceAnimations.forEach((animation) => animation.cancel());
+    entranceAnimations = [];
+    const slide = slides[index];
+    if (!slide || entrancePreference.matches || typeof Element.prototype.animate !== "function") return;
+
+    let pieces;
+    if (slide.querySelector("#cakeScene")) {
+      pieces = [".eyebrow", ".wish-title", ".cake-scene", "#cakeHint"];
+    } else if (slide.querySelector("#envScene")) {
+      pieces = [".env-head", ".env-scene", ".env-hint"];
+    } else if (slide.querySelector(".reasons-grid")) {
+      pieces = [".eyebrow", ".title-md", ".sub", ".reason"];
+    } else if (slide.querySelector(".heart-board")) {
+      pieces = [".heart-board", ".sub"];
+    } else if (slide.querySelector(".birthday-calendar")) {
+      pieces = [".eyebrow", ".birthday-sky-title", ".birthday-calendar", ".birthday-sky-caption"];
+    } else if (slide.querySelector(".closing-note")) {
+      pieces = [".closing-note", ".closing-note .closing-icon", ".closing-note .eyebrow",
+        ".closing-note h2", ".closing-note p:not(.eyebrow)"];
+    } else {
+      pieces = [];
+    }
+
+    const elements = pieces.flatMap((selector) => [...slide.querySelectorAll(selector)]);
+    const canTranslate = window.CSS && CSS.supports("translate", "0 1px");
+    elements.forEach((element, i) => {
+      const from = { opacity: 0 };
+      const to = { opacity: 1 };
+      if (canTranslate) {
+        from.translate = "0 14px";
+        to.translate = "0 0";
+      }
+      entranceAnimations.push(element.animate([from, to], {
+        duration: 620, delay: 60 + i * 95,
+        easing: "cubic-bezier(.22,.8,.25,1)", fill: "backwards"
+      }));
+    });
+
+    // The calendar dates appear in short rows after the paper arrives.
+    if (slide.querySelector(".birthday-calendar")) {
+      const dates = [...slide.querySelectorAll(".date-cell:not([aria-hidden])")];
+      dates.forEach((date) => {
+        const cellIndex = [...date.parentElement.querySelectorAll(".date-cell")].indexOf(date);
+        entranceAnimations.push(date.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 380, delay: 300 + Math.floor(cellIndex / 7) * 55,
+          easing: "ease-out", fill: "backwards"
+        }));
+      });
+    }
+  }
+
   function render() {
     slides.forEach((s, i) => {
       s.classList.toggle("active", i === current);
@@ -1478,6 +1533,7 @@
     current = n;
     closePreview();
     render();
+    playSlideEntrance(current);
   }
   const next = () => goTo(current + 1);
   const prev = () => goTo(current - 1);
@@ -1928,6 +1984,7 @@
   }
 
   render();
+  playSlideEntrance(current);
 })();
 </script>
 </body>
