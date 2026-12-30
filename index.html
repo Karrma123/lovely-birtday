@@ -1096,6 +1096,14 @@
   @media (prefers-reduced-motion:reduce){
     .paper-doodle .heart-beat,.paper-doodle .heart-rays,.paper-doodle .star-glow{animation:none;}
   }
+  .type-word{display:inline-block; white-space:nowrap;}
+  .type-char{position:relative;}
+  .type-char.typing-current::after{
+    content:""; position:absolute; left:100%; top:8%; height:85%;
+    border-left:2px solid currentColor; pointer-events:none;
+    animation:typingCaretBlink .65s step-end infinite;
+  }
+  @keyframes typingCaretBlink{50%{opacity:0;}}
 </style>
 </head>
 <body>
@@ -1461,7 +1469,12 @@
   // Reveal each page in layers whenever it becomes active.
   const entrancePreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   let entranceAnimations = [];
+  let typingFrame = 0;
+  let typingCaret = null;
   function playSlideEntrance(index) {
+    cancelAnimationFrame(typingFrame);
+    if (typingCaret) typingCaret.classList.remove("typing-current");
+    typingCaret = null;
     entranceAnimations.forEach((animation) => animation.cancel());
     entranceAnimations = [];
     const slide = slides[index];
@@ -1543,35 +1556,51 @@
     const textBlocks = [...slide.querySelectorAll(
       ".eyebrow, h2, .sub, .env-hint, #cakeHint, .birthday-sky-caption, .closing-note p"
     )];
-    let typingTime = 120;
+    let typingTime = 180;
+    const caretStops = [];
     textBlocks.forEach((block) => {
-      // Titles draw across the page like a quick pen stroke.
-      if (block.matches("h2") && !block.querySelector("img")) {
-        entranceAnimations.push(block.animate([
-          { clipPath: "inset(0 100% 0 0)", opacity: .65 },
-          { clipPath: "inset(0 58% 0 0)", opacity: 1, offset: .38 },
-          { clipPath: "inset(0 22% 0 0)", opacity: 1, offset: .72 },
-          { clipPath: "inset(0 0 0 0)", opacity: 1 }
-        ], { duration: 700, delay: typingTime, easing: "ease-out", fill: "backwards" }));
-        typingTime += 550;
-        return;
-      }
+      if (block.querySelector("img")) return;
       const words = prepareTypeWords(block);
       if (!words.length) return;
-      const interval = words.length > 12 ? 110 : 150;
-      words.forEach((word, i) => {
-        word.style.display = "inline-block";
-        entranceAnimations.push(word.animate([
-          { opacity: 0, transform: "translateY(5px) scale(.96)" },
-          { opacity: 1, transform: "translateY(-2px) scale(1.02)", offset: .65 },
-          { opacity: 1, transform: "translateY(0) scale(1)" }
-        ], {
-          duration: 320, delay: typingTime + i * interval,
-          fill: "backwards", easing: "cubic-bezier(.22,.8,.3,1)"
-        }));
+      const charCount = words.reduce((n, word) => n + Array.from(word.textContent).length, 0);
+      const speed = Math.max(18, Math.min(48, 2600 / Math.max(1, charCount)));
+      words.forEach((word) => {
+        if (!word.querySelector(".type-char")) {
+          const letters = Array.from(word.textContent);
+          word.replaceChildren(...letters.map((letter) => {
+            const char = document.createElement("span");
+            char.className = "type-char";
+            char.textContent = letter;
+            return char;
+          }));
+        }
+        word.querySelectorAll(".type-char").forEach((char) => {
+          entranceAnimations.push(char.animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: 1, delay: typingTime, fill: "backwards"
+          }));
+          caretStops.push({ time: typingTime, char });
+          typingTime += speed;
+        });
+        typingTime += speed * .45;
       });
-      typingTime += words.length * interval + 90;
+      typingTime += 120;
     });
+    if (caretStops.length) {
+      const started = performance.now();
+      let stopIndex = -1;
+      const moveCaret = (now) => {
+        const elapsed = now - started;
+        while (stopIndex + 1 < caretStops.length && caretStops[stopIndex + 1].time <= elapsed) stopIndex++;
+        const next = stopIndex >= 0 && elapsed < typingTime + 350 ? caretStops[stopIndex].char : null;
+        if (next !== typingCaret) {
+          if (typingCaret) typingCaret.classList.remove("typing-current");
+          typingCaret = next;
+          if (typingCaret) typingCaret.classList.add("typing-current");
+        }
+        if (elapsed < typingTime + 350) typingFrame = requestAnimationFrame(moveCaret);
+      };
+      typingFrame = requestAnimationFrame(moveCaret);
+    }
 
     const lettering = slide.querySelector(".birthday-sky-title img");
     if (lettering) {
