@@ -1924,11 +1924,15 @@
       let drawn = false;
       if (img && img.naturalWidth > 0) {
         try {
-          // cover-fit: crop the square-ish placeholder to fill the cell
+          // Keep faces visible in the larger portrait frames.
           const ar = img.naturalWidth / img.naturalHeight;
           let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
           if (ar > 1) { sw = img.naturalHeight; sx = (img.naturalWidth - sw) / 2; }
-          else if (ar < 1) { sh = img.naturalWidth; sy = (img.naturalHeight - sh) / 2; }
+          else if (ar < 1) {
+            sh = img.naturalWidth;
+            const verticalPosition = idx === 4 ? .20 : idx === 9 ? .12 : .5;
+            sy = (img.naturalHeight - sh) * verticalPosition;
+          }
           c.drawImage(img, sx, sy, sw, sh, -fw / 2 + pad, -fh / 2 + pad, iw, ih);
           drawn = true;
         } catch (_) { drawn = false; }
