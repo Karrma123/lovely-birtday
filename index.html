@@ -866,6 +866,28 @@
     outline-offset:2px;
     border-radius:50%;
   }
+
+  .navigation-guide{
+    position:absolute; z-index:24; left:50%;
+    bottom:calc(env(safe-area-inset-bottom, 0px) + 22px);
+    transform:translateX(-50%);
+    display:flex; align-items:center; gap:7px; white-space:nowrap;
+    padding:7px 12px; border-radius:20px;
+    background:rgba(255,251,240,.82); color:#6b5346;
+    border:1px solid rgba(107,83,70,.12);
+    font-size:11px; font-weight:600; letter-spacing:.02em;
+    pointer-events:none; opacity:1; transition:opacity .7s ease;
+  }
+  .navigation-guide .guide-keys{display:none;}
+  .navigation-guide.dismissed{opacity:0;}
+  @media (hover:hover) and (pointer:fine){
+    .navigation-guide .guide-touch{display:none;}
+    .navigation-guide .guide-keys{display:inline;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .navigation-guide{transition:none;}
+  }
+
 </style>
 </head>
 <body>
@@ -1066,6 +1088,12 @@
       <button class="replay" id="replay" type="button">Replay from the start ↺</button>
     </section>
 
+    <!-- A quiet first-visit navigation hint -->
+    <div class="navigation-guide" id="navigationGuide" aria-hidden="true">
+      <span class="guide-touch">Geser atau ketuk › untuk lanjut</span>
+      <span class="guide-keys">Gunakan ← → untuk navigasi</span>
+    </div>
+
     <!-- HUD -->
     <div class="hud" aria-hidden="true">
       <div class="dots" id="dots"></div>
@@ -1121,6 +1149,22 @@
   const zoneNext = document.getElementById("zoneNext");
   let current = 0;
 
+  const navigationGuide = document.getElementById("navigationGuide");
+  let guideTimer;
+  function dismissGuide() {
+    if (!navigationGuide) return;
+    navigationGuide.classList.add("dismissed");
+    clearTimeout(guideTimer);
+    try { sessionStorage.setItem("birthdayGuideSeen", "1"); } catch (_) {}
+  }
+  if (navigationGuide) {
+    let seen = false;
+    try { seen = sessionStorage.getItem("birthdayGuideSeen") === "1"; } catch (_) {}
+    if (seen) navigationGuide.classList.add("dismissed");
+    else guideTimer = setTimeout(dismissGuide, 12000);
+  }
+
+
   slides.forEach(() => dotsBox.appendChild(document.createElement("i")));
   const dots = [...dotsBox.children];
 
@@ -1137,6 +1181,7 @@
   }
 
   function goTo(n) {
+    dismissGuide();
     if (n < 0) return;
     if (n >= total) n = 0; // loop when pressing "Ulangi"
     current = n;
