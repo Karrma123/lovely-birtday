@@ -974,6 +974,29 @@
     .calendar-scene .calendar-paper,.calendar-secret{transition:none;}
   }
 
+
+  .birthday-sky-slide{
+    background:radial-gradient(ellipse at 50% 0%,#ffd8d8 0%,transparent 55%),#fff1d7;
+  }
+  .birthday-sky-title{
+    font-family:Georgia,"Times New Roman",serif; font-style:italic;
+    font-weight:700; letter-spacing:-.045em; line-height:1.08;
+    font-size:clamp(32px,9.5vw,53px); color:#a34e76; margin:0 0 15px;
+  }
+  .birthday-art{
+    display:block; width:min(100%,420px); height:auto; flex:none;
+    border-radius:24px; box-shadow:0 10px 22px rgba(128,80,113,.18);
+  }
+  .birthday-art .mini-day{font-size:7px; font-weight:700; fill:#a87d91;}
+  .birthday-art .mini-date{font-size:7px; font-weight:600; fill:#846477;}
+  .birthday-sky-caption{
+    margin:15px 0 0; color:#855c72; font-size:clamp(14px,4vw,17px);
+    font-family:Georgia,serif; font-style:italic;
+  }
+  .birthday-stars{animation:birthdayTwinkle 3.5s ease-in-out infinite;}
+  @keyframes birthdayTwinkle{0%,100%{opacity:1}50%{opacity:.55}}
+  @media (prefers-reduced-motion:reduce){.birthday-stars{animation:none;}}
+
 </style>
 </head>
 <body>
@@ -1142,28 +1165,79 @@
       <p class="sub">Every little moment, with you ♥</p>
     </section>
 
-    <!-- 5 · JANUARY SCRAPBOOK -->
-    <section class="slide right reference-calendar-slide" data-step="5">
-      <span class="calendar-sticker heart-a" aria-hidden="true"><svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 42C18 36 3 26 3 14C3 3 17 1 24 11C31 1 45 3 45 14C45 26 30 37 24 42Z" fill="#f49bb3" stroke="#fff4dc" stroke-width="5" stroke-linejoin="round"/><path d="M10 13Q13 7 18 10" fill="none" stroke="#ffe1e8" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-      <span class="calendar-sticker heart-b" aria-hidden="true"><svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 42C18 36 3 26 3 14C3 3 17 1 24 11C31 1 45 3 45 14C45 26 30 37 24 42Z" fill="#f49bb3" stroke="#fff4dc" stroke-width="5" stroke-linejoin="round"/><path d="M10 13Q13 7 18 10" fill="none" stroke="#ffe1e8" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-      <span class="calendar-sticker heart-c" aria-hidden="true"><svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 42C18 36 3 26 3 14C3 3 17 1 24 11C31 1 45 3 45 14C45 26 30 37 24 42Z" fill="#f49bb3" stroke="#fff4dc" stroke-width="5" stroke-linejoin="round"/><path d="M10 13Q13 7 18 10" fill="none" stroke="#ffe1e8" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-      <span class="calendar-sticker spark" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3L29 18L44 24L29 29L24 45L18 29L3 24L18 18Z" fill="#ffd387" stroke="#fff4dc" stroke-width="5" stroke-linejoin="round"/></svg></span>
-      <div class="reference-calendar-art">
-        <div class="calendar-scene" id="calendarScene">
-          <img class="calendar-background" src="calendar-lift-background.png"
-            alt="January 2027 scrapbook with a MISS U clock." />
-          <div class="calendar-secret" id="calendarSecret" aria-hidden="true">
-            <span aria-hidden="true">✦</span>
-            <strong>A fresh year,<br>a fresh start.</strong>
-            <span aria-hidden="true">♥</span>
-          </div>
-          <img class="calendar-paper" src="calendar-lift-paper.png"
-            alt="Calendar with a magnifying glass over January 1, 2027." />
-          <button class="calendar-lift" id="calendarLift" type="button"
-            aria-label="Lift the calendar page" aria-expanded="false"
-            aria-controls="calendarSecret"></button>
-        </div>
-      </div>
+    <!-- 5 · BIRTHDAY SKY -->
+    <section class="slide right birthday-sky-slide" data-step="5">
+      <p class="eyebrow">January 1 · 2027</p>
+      <h2 class="birthday-sky-title">It's your birthday</h2>
+      <svg class="birthday-art" viewBox="0 0 420 330" role="img" aria-label="Illustrated birthday calendar for January 1, 2027 under a pastel sky">
+  <defs>
+    <linearGradient id="bdSky" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#c5b4eb"/><stop offset=".52" stop-color="#f5bed0"/><stop offset="1" stop-color="#ffe4a8"/>
+    </linearGradient>
+    <linearGradient id="bdPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fffdf3"/><stop offset="1" stop-color="#ffe7c7"/>
+    </linearGradient>
+    <linearGradient id="bdHill" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a79cdb"/><stop offset="1" stop-color="#df9bbd"/>
+    </linearGradient>
+    <filter id="bdShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <path id="bdStar" d="M0 -9Q2 -2 8 0Q2 2 0 9Q-2 2 -8 0Q-2 -2 0 -9Z"/>
+  </defs>
+  <rect width="420" height="330" rx="24" fill="url(#bdSky)"/>
+  <!-- A little night sky and drawn fireworks -->
+  <path d="M365 22a19 19 0 1 0 16 30 16 16 0 0 1-16-30Z" fill="#fff1c5" stroke="#fff8e6" stroke-width="2"/>
+  <g fill="none" stroke="#fff3d6" stroke-width="2" stroke-linecap="round" opacity=".9">
+    <path d="M54 34l-7-12m14 10 2-16m7 20 11-11m-29 18-16-3m36 5 15-2m-34 7-9 10m26-10 10 10m-17-4 1 13"/>
+    <path d="M338 99l-9-10m16 8 3-15m5 20 12-8m-29 13-13 2m30 2 10 7m-21-5-3 12"/>
+  </g>
+  <g fill="#fff5d5" class="birthday-stars">
+    <use href="#bdStar" transform="translate(104 31) scale(.7)"/>
+    <use href="#bdStar" transform="translate(301 28) scale(.9)"/>
+    <use href="#bdStar" transform="translate(22 102) scale(.65)"/>
+    <use href="#bdStar" transform="translate(390 133) scale(.8)"/>
+    <use href="#bdStar" transform="translate(86 123) scale(.5)"/>
+    <use href="#bdStar" transform="translate(278 53) scale(.55)"/>
+  </g>
+  <g fill="#fff6dc" opacity=".85">
+    <circle cx="89" cy="64" r="2"/><circle cx="115" cy="49" r="1.5"/>
+    <circle cx="321" cy="57" r="2"/><circle cx="397" cy="77" r="2"/>
+    <circle cx="40" cy="83" r="1.5"/><circle cx="24" cy="148" r="2"/>
+    <circle cx="361" cy="153" r="1.5"/><circle cx="292" cy="70" r="2"/>
+  </g>
+  <!-- Layered paper hills -->
+  <path d="M0 246Q43 211 89 239T174 234T259 242T347 227T420 234V330H0Z" fill="#edacc3"/>
+  <path d="M0 271Q47 239 99 260T205 266T313 254T420 268V330H0Z" fill="url(#bdHill)"/>
+  <path d="M0 302Q55 271 116 293T232 285T335 298T420 288V330H0Z" fill="#8f83c5" opacity=".85"/>
+  <path d="M9 304q45-24 91-12m220 11q47-17 86-10" fill="none" stroke="#f7c8d6" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  <!-- Folded desk calendar -->
+  <ellipse cx="211" cy="288" rx="104" ry="12" fill="#725886" opacity=".26" filter="url(#bdShadow)"/>
+  <g transform="rotate(-5 208 178)">
+    <path d="M120 82L294 90L316 273L118 279Z" fill="#bd779d" stroke="#9c6486" stroke-width="2"/>
+    <path d="M294 90L316 273L295 267Z" fill="#9f668a"/>
+    <rect x="111" y="78" width="190" height="190" rx="12" fill="url(#bdPaper)" stroke="#d79e9a" stroke-width="2"/>
+    <path d="M123 78h166q12 0 12 12v21H111V90q0-12 12-12Z" fill="#ec879e"/>
+    <path d="M111 110h190" stroke="#d57290" stroke-width="2"/>
+    <g fill="none" stroke="#775777" stroke-width="4" stroke-linecap="round">
+      <path d="M137 88V72q0-9 7-9t7 9v12"/><path d="M262 88V72q0-9 7-9t7 9v12"/>
+    </g>
+    <text x="206" y="100" text-anchor="middle" fill="#fff8eb" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3">JANUARY</text>
+    <text x="206" y="173" text-anchor="middle" fill="#b75e83" font-family="Georgia,serif" font-size="64" font-weight="700">01</text>
+    <text x="206" y="191" text-anchor="middle" fill="#8b6380" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2">2027</text>
+    <path d="M123 199h166" stroke="#e0bbad" stroke-width="1"/>
+    <g text-anchor="middle" fill="#946782" font-family="Arial,sans-serif"><text x="127" y="210" class="mini-day">S</text><text x="151" y="210" class="mini-day">M</text><text x="175" y="210" class="mini-day">T</text><text x="199" y="210" class="mini-day">W</text><text x="223" y="210" class="mini-day">T</text><text x="247" y="210" class="mini-day">F</text><text x="271" y="210" class="mini-day">S</text><text x="247" y="220" class="mini-date">1</text><text x="271" y="220" class="mini-date">2</text><text x="127" y="228" class="mini-date">3</text><text x="151" y="228" class="mini-date">4</text><text x="175" y="228" class="mini-date">5</text><text x="199" y="228" class="mini-date">6</text><text x="223" y="228" class="mini-date">7</text><text x="247" y="228" class="mini-date">8</text><text x="271" y="228" class="mini-date">9</text><text x="127" y="236" class="mini-date">10</text><text x="151" y="236" class="mini-date">11</text><text x="175" y="236" class="mini-date">12</text><text x="199" y="236" class="mini-date">13</text><text x="223" y="236" class="mini-date">14</text><text x="247" y="236" class="mini-date">15</text><text x="271" y="236" class="mini-date">16</text><text x="127" y="244" class="mini-date">17</text><text x="151" y="244" class="mini-date">18</text><text x="175" y="244" class="mini-date">19</text><text x="199" y="244" class="mini-date">20</text><text x="223" y="244" class="mini-date">21</text><text x="247" y="244" class="mini-date">22</text><text x="271" y="244" class="mini-date">23</text><text x="127" y="252" class="mini-date">24</text><text x="151" y="252" class="mini-date">25</text><text x="175" y="252" class="mini-date">26</text><text x="199" y="252" class="mini-date">27</text><text x="223" y="252" class="mini-date">28</text><text x="247" y="252" class="mini-date">29</text><text x="271" y="252" class="mini-date">30</text><text x="127" y="260" class="mini-date">31</text></g>
+    <circle cx="247" cy="218" r="5" fill="none" stroke="#e6819f" stroke-width="1.5"/>
+  </g>
+  <!-- Hand-cut heart stickers -->
+  <g transform="translate(42 213) rotate(-15)">
+    <path d="M0 5C-10-5-19 7-9 15L0 23l10-9C20 4 9-5 0 5Z" fill="#f98eae" stroke="#fff3dd" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(370 221) rotate(17) scale(.8)">
+    <path d="M0 5C-10-5-19 7-9 15L0 23l10-9C20 4 9-5 0 5Z" fill="#f7a1be" stroke="#fff3dd" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+</svg>
+      <p class="birthday-sky-caption">A whole new year of you. ✨</p>
     </section>
 
     <!-- 6 · A NOTE -->
