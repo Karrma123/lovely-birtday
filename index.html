@@ -921,8 +921,9 @@
     box-shadow:0 3px 10px rgba(42,27,20,.12);
     font:700 11px/1 system-ui,sans-serif;
   }
-  .zone.left{left:4px; padding:0 10px;}
-  .zone.right{right:4px; padding:0 10px;}
+  .zone.left,.zone.right{padding:0 10px; justify-content:center; align-items:center;}
+  .zone.left{left:4px;}
+  .zone.right{right:4px;}
   .zone:active{transform:translateY(-50%) scale(.94);}
   .zone.hidden{visibility:hidden;}
   .zone:focus-visible{outline:2px solid var(--coral-deep); outline-offset:-3px;}
