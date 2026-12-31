@@ -914,15 +914,17 @@
 
 
   .zone{
-    top:auto; bottom:calc(env(safe-area-inset-bottom, 0px) + 12px);
-    width:auto; height:38px; padding:0 13px;
+    top:50%; bottom:auto; transform:translateY(-50%);
+    width:50px; height:46px; padding:0;
     border:1px solid #e7b89d; border-radius:999px;
-    background:var(--paper); opacity:1; gap:6px;
+    background:var(--paper); opacity:1; gap:1px; flex-direction:column;
     box-shadow:0 3px 10px rgba(42,27,20,.12);
-    font:700 12px/1 system-ui,sans-serif;
+    font:700 9px/1 system-ui,sans-serif;
   }
-  .zone.left{left:14px; padding:0 13px;}
-  .zone.right{right:14px; padding:0 13px;}
+  .zone.left{left:4px; padding:0;}
+  .zone.right{right:4px; padding:0;}
+  .zone:active{transform:translateY(-50%) scale(.94);}
+  .zone .nav-arrow{font-size:18px; line-height:1;}
   .zone.hidden{visibility:hidden;}
   .zone:focus-visible{outline:2px solid var(--coral-deep); outline-offset:-3px;}
   .zone:disabled{pointer-events:none; cursor:default;}
@@ -1426,8 +1428,8 @@
     </div>
 
     <!-- Invisible edge navigation, also available to keyboard users -->
-    <button class="zone left" id="zonePrev" type="button" aria-label="Previous">← Previous</button>
-    <button class="zone right" id="zoneNext" type="button" aria-label="Next">Next →</button>
+    <button class="zone left" id="zonePrev" type="button" aria-label="Previous"><span class="nav-arrow" aria-hidden="true">←</span>Previous</button>
+    <button class="zone right" id="zoneNext" type="button" aria-label="Next"><span class="nav-arrow" aria-hidden="true">→</span>Next</button>
 
   </div>
 
