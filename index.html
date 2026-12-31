@@ -1125,6 +1125,29 @@
   @keyframes partyTwinkle{50%{opacity:.4; transform:scale(.88);}}
   @media (prefers-reduced-motion:reduce){.birthday-doodles .party-spark{animation:none;}}
   .final-love{max-width:440px; line-height:1.12;}
+  .final-slide .love-art{
+    position:relative; width:min(100%, 390px); aspect-ratio:360 / 330;
+    display:grid; place-items:center; isolation:isolate;
+  }
+  .love-art .love-drawing{position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none;}
+  .love-art .love-words{position:relative; z-index:2; width:72%; margin-top:-2%; }
+  .love-art .final-love{
+    color:#a93d52; font-size:clamp(24px, 7vw, 39px); line-height:1.04;
+    font-family:Georgia,"Times New Roman",serif; letter-spacing:-.035em;
+  }
+  .love-art .final-love .love-name{
+    display:block; color:#c24d64; font-style:italic; margin-top:3px;
+  }
+  .love-art .sub{margin-top:9px; color:#86465a; font:italic 700 clamp(13px, 4vw, 18px)/1.3 Georgia,serif;}
+  .love-art .draw-heart{stroke-dasharray:900; stroke-dashoffset:0;}
+  .final-slide.active .draw-heart{animation:drawLoveHeart 1.3s ease-out both;}
+  .final-slide.active .love-star{transform-box:fill-box; transform-origin:center; animation:loveStarTwinkle 2.6s ease-in-out infinite;}
+  .final-slide.active .love-star.late{animation-delay:-1.2s;}
+  @keyframes drawLoveHeart{from{stroke-dashoffset:900;} to{stroke-dashoffset:0;}}
+  @keyframes loveStarTwinkle{0%,100%{opacity:.75; transform:scale(.95);} 50%{opacity:1; transform:scale(1.13);}}
+  @media (prefers-reduced-motion:reduce){
+    .final-slide.active .draw-heart,.final-slide.active .love-star{animation:none;}
+  }
 </style>
 </head>
 <body>
@@ -1405,14 +1428,39 @@
       </div>
     </section>
 
-    <section class="slide right" data-step="8">
+    <section class="slide right final-slide" data-step="8">
       <div class="lp-deco" aria-hidden="true">
         <span class="lp-blob b1"></span><span class="lp-blob b2"></span>
         <span class="lp-heart h1">♥</span><span class="lp-heart h2">♥</span>
         <span class="lp-spark s1">✦</span>
       </div>
-      <h2 class="display title-md final-love">I LOVE YOU SO MUCH SAYANGG</h2>
-      <p class="sub">love love love ❤️❤️❤️</p>
+      <div class="love-art">
+        <svg class="love-drawing" viewBox="0 0 360 330" aria-hidden="true">
+          <path d="M180 80 C149 27 72 35 43 91 C7 160 75 224 180 298 C277 232 350 161 318 92 C291 34 211 30 180 80Z"
+            fill="#f9cad3" fill-opacity=".64"/>
+          <path class="draw-heart" d="M180 80 C149 27 72 35 43 91 C7 160 75 224 180 298 C277 232 350 161 318 92 C291 34 211 30 180 80Z"
+            fill="none" stroke="#b95169" stroke-width="3" stroke-linecap="round"/>
+          <path d="M177 87 C144 38 79 41 49 94 M50 165 C77 215 129 255 179 291 M188 288 C242 247 289 206 311 163"
+            fill="none" stroke="#da8291" stroke-width="1.6" stroke-linecap="round"/>
+          <g class="love-star" fill="#f3c66f" stroke="#a86b49" stroke-width="1.7" stroke-linejoin="round">
+            <path d="m24 54 3 10 10 3-10 3-3 11-3-11-10-3 10-3Z"/>
+            <path d="m330 43 2 7 8 2-8 3-2 8-3-8-7-3 7-2Z"/>
+          </g>
+          <g class="love-star late" fill="#e998a5" stroke="#b95169" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M19 203c-9-8-15 4 0 13 15-9 9-21 0-13Z"/>
+            <path d="m329 198 3 9 9 3-9 3-3 10-3-10-9-3 9-3Z"/>
+          </g>
+          <g stroke="#bd7754" stroke-width="2" stroke-linecap="round">
+            <path d="m101 24-4-9m13 7 2-10m-22 18-8-5M263 22l5-9m6 15 10-4"/>
+            <path d="m96 252-7 4m14 3-4 8m157-14 8 5m-15 0 4 9"/>
+          </g>
+          <path d="M165 309q15 8 30 0" fill="none" stroke="#b95169" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="love-words">
+          <h2 class="display title-md final-love">I LOVE YOU<br>SO MUCH<br><span class="love-name">SAYANGG</span></h2>
+          <p class="sub">love love love ❤️❤️❤️</p>
+        </div>
+      </div>
     </section>
 
     <!-- A quiet first-visit navigation hint -->
