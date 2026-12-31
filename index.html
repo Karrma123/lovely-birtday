@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FFF4D6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Selamat Ulang Tahun, Krisna 🎂</title>
+<title>Selamat Ulang Tahun, Sayangg 🎂</title>
 <style>
   :root{
     --cream:#FFF4D6;
@@ -1104,6 +1104,19 @@
     animation:typingCaretBlink .65s step-end infinite;
   }
   @keyframes typingCaretBlink{50%{opacity:0;}}
+  .birthday-doodles{
+    position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0;
+    color:#b65b54;
+  }
+  .birthday-doodles svg{position:absolute; width:clamp(27px, 8vw, 43px); height:auto; opacity:.8;}
+  .birthday-doodles .party-hat{left:10px; top:calc(env(safe-area-inset-top, 0px) + 48px); transform:rotate(-14deg);}
+  .birthday-doodles .party-cake{right:10px; bottom:calc(env(safe-area-inset-bottom, 0px) + 34px); transform:rotate(9deg);}
+  .birthday-doodles .party-spark{right:13px; top:calc(env(safe-area-inset-top, 0px) + 56px); width:22px; animation:partyTwinkle 2.8s ease-in-out infinite;}
+  .slide:nth-of-type(even) .birthday-doodles .party-hat{left:auto; right:10px; transform:rotate(14deg);}
+  .slide:nth-of-type(even) .birthday-doodles .party-spark{right:auto; left:13px;}
+  @keyframes partyTwinkle{50%{opacity:.4; transform:scale(.88);}}
+  @media (prefers-reduced-motion:reduce){.birthday-doodles .party-spark{animation:none;}}
+  .final-love{max-width:440px; line-height:1.12;}
 </style>
 </head>
 <body>
@@ -1121,7 +1134,7 @@
       </div>
       <div class="env-head">
         <p class="eyebrow">Sepucuk surat kecil untukmu</p>
-        <h2 class="display title-md">Sesuatu yang manis<br>khusus untukmu</h2>
+        <h2 class="display title-md">Ucapan dariku<br>untukmu</h2>
       </div>
 
       <div class="env-scene" id="envScene">
@@ -1175,7 +1188,7 @@
 
         <!-- seal + pulse -->
         <span class="env-pulse" aria-hidden="true"></span>
-        <span class="env-seal" aria-hidden="true">K</span>
+        <span class="env-seal" aria-hidden="true">♥</span>
 
         <button class="env-click" id="envClick" type="button" aria-label="Buka surat"></button>
       </div>
@@ -1185,7 +1198,7 @@
     <!-- 1 · CAKE -->
     <section class="slide right" data-step="1">
       <p class="eyebrow">Langkah pertama</p>
-      <h2 class="display wish-title" id="cakeTitle">Buat permohonan, Krisna!</h2>
+      <h2 class="display wish-title" id="cakeTitle">Buat permohonan, Sayangg!</h2>
       <div class="cake-scene" id="cakeScene" role="button" tabindex="0" aria-label="Ketuk kuenya">
         <svg viewBox="0 0 250 230" aria-hidden="true">
           <ellipse cx="125" cy="208" rx="96" ry="14" fill="#E8D9BE"/>
@@ -1315,7 +1328,7 @@
     <section class="slide right" data-step="3">
       <div class="heart-board" id="heartBoard">
         <canvas id="collageCanvas" width="900" height="936" role="img"
-                aria-label="Kolase foto berbentuk hati, hari istimewamu"></canvas>
+                aria-label="Kolase foto berbentuk hati, Happy Birthday"></canvas>
       </div>
       <p class="sub">Setiap momen kecil bersamamu ♥</p>
     </section>
@@ -1339,13 +1352,13 @@
       </svg>
       <p class="eyebrow">Halaman ulang tahun</p>
       <h2 class="birthday-sky-title"><img src="birthday-lettering.png" alt="Hari ini ulang tahunmu" /></h2>
-      <div class="birthday-calendar" role="group" aria-label="Kalender Januari 2027, ulang tahun Krisna tanggal 1 Januari">
+      <div class="birthday-calendar" role="group" aria-label="Kalender Januari 2027, ulang tahun Jeany tanggal 1 Januari">
         <div class="birthday-calendar-head">
           <p class="birthday-calendar-month">Januari</p><span class="birthday-calendar-year">2027</span>
         </div>
-        <div class="birthday-calendar-grid"><span class="week-label">Min</span><span class="week-label">Sen</span><span class="week-label">Sel</span><span class="week-label">Rab</span><span class="week-label">Kam</span><span class="week-label">Jum</span><span class="week-label">Sab</span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell date-one holiday" title="Ulang tahun Krisna"><span>1</span></span><span class="date-cell"><span>2</span></span><span class="date-cell sunday"><span>3</span></span><span class="date-cell"><span>4</span></span><span class="date-cell holiday" title="Isra Mikraj"><span>5</span></span><span class="date-cell"><span>6</span></span><span class="date-cell"><span>7</span></span><span class="date-cell"><span>8</span></span><span class="date-cell"><span>9</span></span><span class="date-cell sunday"><span>10</span></span><span class="date-cell"><span>11</span></span><span class="date-cell"><span>12</span></span><span class="date-cell"><span>13</span></span><span class="date-cell"><span>14</span></span><span class="date-cell"><span>15</span></span><span class="date-cell"><span>16</span></span><span class="date-cell sunday"><span>17</span></span><span class="date-cell"><span>18</span></span><span class="date-cell"><span>19</span></span><span class="date-cell"><span>20</span></span><span class="date-cell"><span>21</span></span><span class="date-cell"><span>22</span></span><span class="date-cell"><span>23</span></span><span class="date-cell sunday"><span>24</span></span><span class="date-cell"><span>25</span></span><span class="date-cell"><span>26</span></span><span class="date-cell"><span>27</span></span><span class="date-cell"><span>28</span></span><span class="date-cell"><span>29</span></span><span class="date-cell"><span>30</span></span><span class="date-cell sunday"><span>31</span></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span></div>
+        <div class="birthday-calendar-grid"><span class="week-label">Min</span><span class="week-label">Sen</span><span class="week-label">Sel</span><span class="week-label">Rab</span><span class="week-label">Kam</span><span class="week-label">Jum</span><span class="week-label">Sab</span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell date-one holiday" title="Ulang tahun Jeany"><span>1</span></span><span class="date-cell"><span>2</span></span><span class="date-cell sunday"><span>3</span></span><span class="date-cell"><span>4</span></span><span class="date-cell holiday" title="Isra Mikraj"><span>5</span></span><span class="date-cell"><span>6</span></span><span class="date-cell"><span>7</span></span><span class="date-cell"><span>8</span></span><span class="date-cell"><span>9</span></span><span class="date-cell sunday"><span>10</span></span><span class="date-cell"><span>11</span></span><span class="date-cell"><span>12</span></span><span class="date-cell"><span>13</span></span><span class="date-cell"><span>14</span></span><span class="date-cell"><span>15</span></span><span class="date-cell"><span>16</span></span><span class="date-cell sunday"><span>17</span></span><span class="date-cell"><span>18</span></span><span class="date-cell"><span>19</span></span><span class="date-cell"><span>20</span></span><span class="date-cell"><span>21</span></span><span class="date-cell"><span>22</span></span><span class="date-cell"><span>23</span></span><span class="date-cell sunday"><span>24</span></span><span class="date-cell"><span>25</span></span><span class="date-cell"><span>26</span></span><span class="date-cell"><span>27</span></span><span class="date-cell"><span>28</span></span><span class="date-cell"><span>29</span></span><span class="date-cell"><span>30</span></span><span class="date-cell sunday"><span>31</span></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span><span class="date-cell" aria-hidden="true"></span></div>
       </div>
-      <p class="birthday-sky-caption">1 Januari · Ulang tahun Krisna ♥</p>
+      <p class="birthday-sky-caption">1 Januari · Ulang tahun Jeany ♥</p>
     </section>
 
     <!-- 6 · APOLOGY LETTER -->
@@ -1356,7 +1369,6 @@
       </div>
       <div class="env-head">
         <p class="eyebrow">Ada hal yang mau aku sampaikan</p>
-        <h2 class="display title-md">Maaf ya</h2>
       </div>
       <div id="apologyEnvelopeMount"></div>
       <p class="env-hint" id="apologyHint">Ketuk amplop untuk membukanya</p>
@@ -1377,11 +1389,22 @@
       </div>
       <div class="closing-note new-year-note">
         <span class="closing-icon" aria-hidden="true">✨</span>
-        <p class="eyebrow">Halo, 2027</p>
-        <h2 class="display title-md">Selamat Tahun Baru!</h2>
+        <p class="eyebrow">Selamat tahun baru</p>
+        <h2 class="display title-md">Happy New Year!</h2>
         <p>Semoga tahun ini membawa hari-hari yang tenang, kesehatan, dan banyak alasan untuk tersenyum.</p>
-        <p>Semoga 2027 jadi tahun yang indah untukmu, Krisna. 💛</p>
+        <p>Semoga 2027 jadi tahun yang indah untukmu, Sayangg. 💛</p>
+        <p>Di tahun ini juga aku harap kita bisa mengevaluasi kesalahan-kesalahan kita di tahun sebelumnya. Lovee you ❤️</p>
       </div>
+    </section>
+
+    <section class="slide right" data-step="8">
+      <div class="lp-deco" aria-hidden="true">
+        <span class="lp-blob b1"></span><span class="lp-blob b2"></span>
+        <span class="lp-heart h1">♥</span><span class="lp-heart h2">♥</span>
+        <span class="lp-spark s1">✦</span>
+      </div>
+      <h2 class="display title-md final-love">I LOVE YOU SO MUCH SAYANGG, FOREVER N EVER</h2>
+      <p class="sub">love love love ❤️❤️❤️</p>
     </section>
 
     <!-- A quiet first-visit navigation hint -->
@@ -1403,7 +1426,7 @@
   </div>
 
   <!-- Letter zoom preview -->
-  <div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-label="Surat untuk Krisna" aria-hidden="true">
+  <div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-label="Surat untuk Sayangg" aria-hidden="true">
     <div class="lm-backdrop" id="lmBackdrop"></div>
     <div class="lm-card">
       <div class="lm-content" id="lmContent"></div>
@@ -1443,6 +1466,24 @@
   }
 
   const slides = [...document.querySelectorAll(".slide")];
+  const birthdayDoodles = `
+    <div class="birthday-doodles" aria-hidden="true">
+      <svg class="party-hat" viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 10 5 48q19 8 38 0Z" fill="#f5c0b1"/>
+        <path d="m14 31 19 9m-24 0 18 9m-7-27 12 6" stroke="#a65455"/>
+        <circle cx="24" cy="7" r="4" fill="#f9d979"/>
+      </svg>
+      <svg class="party-cake" viewBox="0 0 50 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 25h40v17H5z" fill="#f5c0c8"/>
+        <path d="M5 26q5 7 10 0t10 0 10 0 10 0" stroke="#a65455"/>
+        <path d="M21 23V12h8v11" fill="#f9d979"/>
+        <path d="M25 11c-6-4 0-8 0-10 3 4 6 7 0 10Z" fill="#f6b74e"/>
+      </svg>
+      <svg class="party-spark" viewBox="0 0 28 28" fill="#f4c76f" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+        <path d="m14 2 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
+      </svg>
+    </div>`;
+  slides.forEach((slide) => slide.insertAdjacentHTML("beforeend", birthdayDoodles));
   const total = slides.length;
   const dotsBox = document.getElementById("dots");
   const counter = document.getElementById("counter");
@@ -1839,7 +1880,7 @@
     cakeScene.querySelectorAll("[data-flame]").forEach((f, i) => {
       setTimeout(() => f.classList.add("out"), i * 110);
     });
-    cakeTitle.textContent = "Selamat Ulang Tahun, Krisna!";
+    cakeTitle.textContent = "Selamat Ulang Tahun, Sayangg!";
     cakeHint.textContent = "Permohonanmu sedang terbang ke langit ✨";
     burst(0.5, 0.34);
     setTimeout(() => burst(0.2, 0.28), 180);
@@ -2026,10 +2067,10 @@
     c.textAlign = "center";
     c.textBaseline = "middle";
     c.fillStyle = "#FF6B40";
-    c.font = `italic 700 ${Math.round(W * 0.085)}px "Snell Roundhand","Brush Script MT","Segoe Script",Georgia,serif`;
+    c.font = `italic 700 ${Math.round(W * 0.105)}px "Snell Roundhand","Brush Script MT","Segoe Script",Georgia,serif`;
     c.shadowColor = "rgba(255,255,255,.8)";
     c.shadowBlur = 4;
-    c.fillText("hari istimewamu", W / 2, H * 0.048);
+    c.fillText("Happy Birthday", W / 2, H * 0.048);
     c.restore();
 
     // footer line
