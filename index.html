@@ -914,10 +914,16 @@
 
 
   .zone{
-    width:clamp(28px, 9vw, 60px);
-    padding:0; background:transparent; opacity:1;
+    top:auto; bottom:calc(env(safe-area-inset-bottom, 0px) + 12px);
+    width:auto; height:38px; padding:0 13px;
+    border:1px solid #e7b89d; border-radius:999px;
+    background:var(--paper); opacity:1; gap:6px;
+    box-shadow:0 3px 10px rgba(42,27,20,.12);
+    font:700 12px/1 system-ui,sans-serif;
   }
-  .zone.left,.zone.right{padding:0;}
+  .zone.left{left:14px; padding:0 13px;}
+  .zone.right{right:14px; padding:0 13px;}
+  .zone.hidden{visibility:hidden;}
   .zone:focus-visible{outline:2px solid var(--coral-deep); outline-offset:-3px;}
   .zone:disabled{pointer-events:none; cursor:default;}
   .closing-note{
@@ -1330,7 +1336,7 @@
         <canvas id="collageCanvas" width="900" height="936" role="img"
                 aria-label="Kolase foto berbentuk hati, Happy Birthday"></canvas>
       </div>
-      <p class="sub">Setiap momen kecil bersamamu ♥</p>
+      <p class="sub">Semoga kamu selalu ingat dengan momen dan kenangan yang pernah kita buat ♥</p>
     </section>
 
     <!-- 5 · PRINTED BIRTHDAY CALENDAR -->
@@ -1389,8 +1395,8 @@
       </div>
       <div class="closing-note new-year-note">
         <span class="closing-icon" aria-hidden="true">✨</span>
-        <p class="eyebrow">Selamat tahun baru</p>
-        <h2 class="display title-md">Happy New Year!</h2>
+        <p class="eyebrow">Happy New Year!</p>
+        <h2 class="display title-md">Aku mau ngucapin ini lagi</h2>
         <p>Semoga tahun ini membawa hari-hari yang tenang, kesehatan, dan banyak alasan untuk tersenyum.</p>
         <p>Semoga 2027 jadi tahun yang indah untukmu, Sayangg. 💛</p>
         <p>Di tahun ini juga aku harap kita bisa mengevaluasi kesalahan-kesalahan kita di tahun sebelumnya. Lovee you ❤️</p>
@@ -1403,13 +1409,13 @@
         <span class="lp-heart h1">♥</span><span class="lp-heart h2">♥</span>
         <span class="lp-spark s1">✦</span>
       </div>
-      <h2 class="display title-md final-love">I LOVE YOU SO MUCH SAYANGG, FOREVER N EVER</h2>
+      <h2 class="display title-md final-love">I LOVE YOU SO MUCH SAYANGG</h2>
       <p class="sub">love love love ❤️❤️❤️</p>
     </section>
 
     <!-- A quiet first-visit navigation hint -->
     <div class="navigation-guide" id="navigationGuide" aria-hidden="true">
-      <span class="guide-touch">Ketuk tepi kiri / kanan untuk navigasi</span>
+      <span class="guide-touch">Gunakan Next / Previous untuk navigasi</span>
       <span class="guide-keys">Gunakan ← → untuk navigasi</span>
     </div>
 
@@ -1420,8 +1426,8 @@
     </div>
 
     <!-- Invisible edge navigation, also available to keyboard users -->
-    <button class="zone left" id="zonePrev" type="button" aria-label="Kembali"></button>
-    <button class="zone right" id="zoneNext" type="button" aria-label="Lanjut"></button>
+    <button class="zone left" id="zonePrev" type="button" aria-label="Previous">← Previous</button>
+    <button class="zone right" id="zoneNext" type="button" aria-label="Next">Next →</button>
 
   </div>
 
@@ -1742,6 +1748,7 @@
   const lmBackdrop = document.getElementById("lmBackdrop");
   let envOpen = false;
   let modalOpen = false;
+  let previewLetter = null;
 
   // Fit the reveal area to the real letter height; the letter grows downward under the envelope.
   function fitLetter() {
@@ -1755,6 +1762,7 @@
   function openPreview(letter = envLetter) {
     if (modalOpen) return;
     modalOpen = true;
+    previewLetter = letter;
     lmContent.innerHTML = letter.innerHTML +
       '<button class="lm-done" id="lmDone" type="button">Tutup surat ♥</button>';
     letterModal.classList.add("open");
@@ -1769,19 +1777,55 @@
     modalOpen = false;
     letterModal.classList.remove("open");
     letterModal.setAttribute("aria-hidden", "true");
+    if (previewLetter === apologyLetter) tuckApologyLetter();
+    previewLetter = null;
   }
   lmBackdrop.addEventListener("click", closePreview);
 
   const apologyClick = document.getElementById("apologyClick");
   const apologyLetter = document.getElementById("apologyLetter");
   const apologyHint = document.getElementById("apologyHint");
+  let apologyDragStart = null;
+  let apologyDragDistance = 0;
+  let skipApologyClick = false;
+  function tuckApologyLetter() {
+    apologyEnvelope.classList.remove("open", "dragging");
+    apologyEnvelope.style.setProperty("--drag", "0px");
+    apologyHint.textContent = "Ketuk amplop untuk membukanya";
+  }
+  apologyClick.addEventListener("pointerdown", (e) => {
+    if (!apologyEnvelope.classList.contains("open") || modalOpen || e.button !== 0) return;
+    apologyDragStart = e.clientY;
+    apologyDragDistance = 0;
+    apologyEnvelope.classList.add("dragging");
+    try { apologyClick.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  apologyClick.addEventListener("pointermove", (e) => {
+    if (apologyDragStart === null) return;
+    apologyDragDistance = Math.max(0, e.clientY - apologyDragStart);
+    apologyEnvelope.style.setProperty("--drag", apologyDragDistance + "px");
+  });
+  function finishApologyDrag() {
+    if (apologyDragStart === null) return;
+    apologyDragStart = null;
+    apologyEnvelope.classList.remove("dragging");
+    if (apologyDragDistance > 60) tuckApologyLetter();
+    else apologyEnvelope.style.setProperty("--drag", "0px");
+    if (apologyDragDistance > 8) {
+      skipApologyClick = true;
+      setTimeout(() => { skipApologyClick = false; }, 100);
+    }
+  }
+  apologyClick.addEventListener("pointerup", finishApologyDrag);
+  apologyClick.addEventListener("pointercancel", finishApologyDrag);
   apologyClick.addEventListener("click", () => {
+    if (skipApologyClick) return;
     if (apologyEnvelope.classList.contains("open")) {
       openPreview(apologyLetter);
       return;
     }
     apologyEnvelope.classList.add("open");
-    apologyHint.textContent = "Ketuk lagi untuk membaca suratnya 💌";
+    apologyHint.textContent = "Ketuk untuk membaca · tarik ke bawah untuk menutup 💌";
   });
 
   // drag the peeking letter down to tuck it back into the envelope
